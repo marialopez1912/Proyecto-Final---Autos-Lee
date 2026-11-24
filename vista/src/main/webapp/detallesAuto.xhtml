@@ -2,8 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml"
       xmlns:h="jakarta.faces.html"
       xmlns:f="jakarta.faces.core"
-      xmlns:ui="jakarta.faces.facelets"
-      template="/panel.xhtml">
+      xmlns:ui="jakarta.faces.facelets">
 
 <h:head>
     <title>Autos Lee - Detalle del Vehículo</title>
@@ -21,11 +20,10 @@
         .btn-logout { background-color: #d9534f; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 13px; font-weight: bold; }
         .btn-logout:hover { background-color: #c9302c; }
 
-
         .menu-dropdown { position: relative; display: inline-block; }
-        .hamburger-btn { background: transparent; border: 1px solid #ccc; border-radius: 5px; padding: 7px 9px; cursor: pointer; display: flex; flex-direction: column; gap: 4px; justify-content: center; align-items: center; }
-        .hamburger-btn:hover { background-color: #f0f0f0; }
-        .hamburger-btn span { display: block; width: 20px; height: 2px; background-color: #333; border-radius: 2px; }
+        .menu-btn { background: transparent; border: 1px solid #ccc; border-radius: 5px; padding: 7px 9px; cursor: pointer; display: flex; flex-direction: column; gap: 4px; justify-content: center; align-items: center; }
+        .menu-btn:hover { background-color: #f0f0f0; }
+        .menu-btn span { display: block; width: 20px; height: 2px; background-color: #333; border-radius: 2px; }
 
         .dropdown-content { display: none; position: absolute; right: 0; top: 100%; margin-top: 8px; background-color: #fff; min-width: 220px; box-shadow: 0 6px 16px rgba(0,0,0,0.15); border: 1px solid #ddd; border-radius: 6px; z-index: 1000; overflow: hidden; }
         .dropdown-content.show { display: block; }
@@ -81,7 +79,7 @@
             <h:link outcome="/index.xhtml" value="Inicio" styleClass="nav-link" />
 
             <div class="menu-dropdown">
-                <button type="button" class="hamburger-btn" onclick="toggleMenu(event)" title="Menú">
+                <button type="button" class="menu-btn" onclick="toggleMenu(event)" title="Menú">
                     <span></span>
                     <span></span>
                     <span></span>
@@ -131,7 +129,7 @@
                     </div>
 
                     <h:form style="display: flex; flex-direction: column; gap: 10px;">
-                        <h:button value="Solicitar Cita" styleClass="btn-financing" outcome="citas_cliente.xhtml"/>
+                        <h:commandButton value="Solicitar cita" styleClass="btn-financing" />
                         <h:commandButton value="Comprar ahora" styleClass="btn-buy" />
                     </h:form>
                 </div>
@@ -164,7 +162,7 @@
                     </div>
 
                     <h:form style="display: flex; flex-direction: column; gap: 10px;">
-                        <h:button value="Solicitar Cita" styleClass="btn-financing" outcome="citas_cliente.xhtml"/>
+                        <h:commandButton value="Solicitar cita" styleClass="btn-financing" />
                         <h:commandButton value="Comprar ahora" styleClass="btn-buy" />
                     </h:form>
                 </div>
@@ -197,7 +195,7 @@
                     </div>
 
                     <h:form style="display: flex; flex-direction: column; gap: 10px;">
-                        <h:button value="Solicitar Cita" styleClass="btn-financing" outcome="citas_cliente.xhtml"/>
+                        <h:commandButton value="Solicitar cita" styleClass="btn-financing" />
                         <h:commandButton value="Comprar ahora" styleClass="btn-buy" />
                     </h:form>
                 </div>

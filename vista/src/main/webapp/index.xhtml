@@ -15,7 +15,7 @@
         .user-nav { display: flex; gap: 15px; align-items: center; }
         .btn-logout { background-color: #d9534f; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 13px; font-weight: bold; }
         .btn-logout:hover { background-color: #c9302c; }
-
+        .btn-reset { width: 100%; padding: 8px; background: #555; color: #fff; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; }
         .menu-dropdown { position: relative; display: inline-block; }
         .menu-btn { background: transparent; border: 1px solid #ccc; border-radius: 5px; padding: 7px 9px; cursor: pointer; display: flex; flex-direction: column; gap: 4px; justify-content: center; align-items: center; }
         .menu-btn:hover { background-color: #f0f0f0; }
@@ -105,7 +105,7 @@
 
             <section class="catalog-grid">
 
-                <div class="car-card">
+                <div class="car-card" data-precio="230000">
                     <img src="resources/images/nissan.png" alt="Nissan Pathfinder" />
                     <div class="car-title">Nissan Pathfinder (generación R52, 2013-2016)</div>
                     <div class="price-label">Precio</div>
@@ -116,7 +116,8 @@
                     </h:link>
                 </div>
 
-                <div class="car-card">
+
+                <div class="car-card" data-precio="1280000">
                     <img src="resources/images/porche.png" alt="Porsche Cayenne" />
                     <div class="car-title">Porsche Cayenne (2019-2023)</div>
                     <div class="price-label">Precio</div>
@@ -127,7 +128,7 @@
                     </h:link>
                 </div>
 
-                <div class="car-card">
+                <div class="car-card" data-precio="240000">
                     <img src="resources/images/bmw.png" alt="BMW Serie 3" />
                     <div class="car-title">BMW Serie 3 E30 (1982-1994)</div>
                     <div class="price-label">Precio</div>
@@ -146,27 +147,36 @@
             <div class="sidebar-section">
                 <div class="sidebar-title">Filtros</div>
                 <h:form>
-                    <div class="filter-group">
-                        <label>Seleccionar marca</label>
-                        <h:selectOneMenu>
-                            <f:selectItem itemLabel="Seleccionar..." itemValue="" />
-                            <f:selectItem itemLabel="Nissan" itemValue="nissan" />
-                            <f:selectItem itemLabel="Porsche" itemValue="porsche" />
-                            <f:selectItem itemLabel="BMW" itemValue="bmw" />
-                        </h:selectOneMenu>
-                    </div>
+                    <aside class="sidebar">
+                        <div class="sidebar-section">
+                            <div class="filter-group">
+                                <label>Seleccionar marca</label>
+                                <select id="marca" onchange="filtrar()">
+                                    <option value="">Todas</option>
+                                    <option value="nissan">Nissan</option>
+                                    <option value="porsche">Porsche</option>
+                                    <option value="bmw">BMW</option>
+                                </select>
+                            </div>
 
-                    <div class="filter-group">
-                        <label>Seleccionar modelo</label>
-                        <h:selectOneMenu>
-                            <f:selectItem itemLabel="Seleccionar..." itemValue="" />
-                        </h:selectOneMenu>
-                    </div>
+                            <div class="filter-group">
+                                <label>Seleccionar modelo</label>
+                                <select id="modelo" onchange="filtrar(modelo)">
+                                    <option value="">Todos</option>
+                                    <option value="pathfinder" data-marca="nissan">Pathfinder</option>
+                                    <option value="cayenne" data-marca="porsche">Cayenne</option>
+                                    <option value="serie 3" data-marca="bmw">Serie 3 E30</option>
+                                </select>
+                            </div>
 
-                    <div class="filter-group">
-                        <label>Precio ($0 - $1,500,000+)</label>
-                        <input type="range" min="0" max="1500000" style="width: 100%;" />
-                    </div>
+                            <div class="filter-group">
+                                <label>Precio máximo: <span id="precioMax">$1,500,000</span></label>
+                                <input type="range" id="precio" min="0" max="1500000" step="10000" value="1500000" style="width: 100%;" oninput="filtrar()" />
+                            </div>
+
+                            <button type="button" class="btn-reset" onclick="limpiar()">Limpiar</button>
+                        </div>
+                    </aside>
                 </h:form>
             </div>
 
@@ -186,6 +196,31 @@
                 dropdown.classList.remove('show');
             }
         };
+
+        function filtrar(origen) {
+            if (origen === "marca") document.getElementById("modelo").value = "";
+            var marca = document.getElementById("marca").value;
+            var modelo = document.getElementById("modelo").value;
+            var maxPrecio = Number(document.getElementById("precio").value);
+            document.querySelectorAll("#modelo option").forEach(function(opt) {
+                opt.hidden = (marca !== "" &amp;&amp; opt.value !== "" &amp;&amp; opt.dataset.marca !== marca);
+            });
+            document.getElementById("precioMax").textContent = "$" + maxPrecio.toLocaleString();
+
+            document.querySelectorAll(".car-card").forEach(function(card) {
+                var titulo = card.querySelector(".car-title").textContent.toLowerCase();
+                var precio = Number(card.dataset.precio);
+                var visible = titulo.includes(marca) &amp;&amp; titulo.includes(modelo) &amp;&amp; precio &lt;= maxPrecio;
+                card.style.display = visible ? "flex" : "none";
+            });
+        }
+
+        function limpiar() {
+            document.getElementById("marca").value = "";
+            document.getElementById("modelo").value = "";
+            document.getElementById("precio").value = 1500000;
+            filtrar();
+        }
     </script>
 
 </h:body>
