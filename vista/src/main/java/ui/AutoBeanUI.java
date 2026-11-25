@@ -19,6 +19,8 @@ import mx.desarrollo.entity.AutoId;
 import org.primefaces.event.FlowEvent;
 import java.util.*;
 import java.io.Serializable;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 
 
 @Named("AutoBeanUI")
@@ -34,6 +36,8 @@ public class AutoBeanUI implements Serializable {
     private Auto autoSeleccionado;
     private String vinRegistrado;
     private boolean autoGuardado;
+    private BigDecimal ganancia = BigDecimal.ZERO;
+    private BigDecimal precioVenta = BigDecimal.ZERO;
 
     public AutoBeanUI() {
         loginHelper = new LoginHelper();
@@ -50,8 +54,35 @@ public class AutoBeanUI implements Serializable {
         auto.setId(new AutoId());
     }
 
-    public String onFlowProcess(FlowEvent event){
+    public String onFlowProcess(FlowEvent event) {
+        if ("confirmacion".equals(event.getNewStep())) {
+            calcular();
+        }
         return event.getNewStep();
+    }
+
+    private void calcular() {
+        if (auto == null || auto.getPrecioCompra() == null) {
+            ganancia = BigDecimal.ZERO;
+            precioVenta = BigDecimal.ZERO;
+            return;
+        }
+        BigDecimal porcentaje = auto.getPorcentajeGanancia() == null
+                ? BigDecimal.ZERO
+                : auto.getPorcentajeGanancia();
+        ganancia = auto.getPrecioCompra()
+                .multiply(porcentaje)
+                .divide(BigDecimal.valueOf(100), 2, RoundingMode.HALF_UP);
+        precioVenta = auto.getPrecioCompra().add(ganancia);
+        auto.setPrecioVenta(precioVenta);
+    }
+
+    public BigDecimal getGananciaCalculada() {
+        return ganancia;
+    }
+
+    public BigDecimal getPrecioVentaCalculado() {
+        return precioVenta;
     }
 
     public void guardar() {
@@ -73,6 +104,12 @@ public class AutoBeanUI implements Serializable {
             if (auto.getId() == null) {
                 auto.setId(new AutoId());
             }
+
+            if (auto.getId() == null) {
+                auto.setId(new AutoId());
+            }
+
+            calcular();
 
             AutoHelper.saveAuto(auto, administradorId);
 
@@ -98,6 +135,11 @@ public class AutoBeanUI implements Serializable {
                             "Error",
                             "No se pudo registrar el auto"
                     ));
+
+            auto = new Auto();
+            auto.setId(new AutoId());
+            ganancia = BigDecimal.ZERO;
+            precioVenta = BigDecimal.ZERO;
         }
     }
 
