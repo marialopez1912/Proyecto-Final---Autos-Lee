@@ -24,7 +24,7 @@ public class AutoDAO extends AbstractDAO<Auto> {
 
     public List<Auto> obtenerDisponibles(){
         return entityManager
-                .createQuery("SELECT a FROM Auto a WHERE a.disponible = true", Auto.class)
+                .createQuery("SELECT a FROM Auto a WHERE a.estado = 'DISPONIBLE'", Auto.class)
                 .getResultList();
     }
 
@@ -74,10 +74,10 @@ public class AutoDAO extends AbstractDAO<Auto> {
             if(au == null){
                 throw new IllegalStateException("No se ha encontrado el auto");
             }else{
-                if (au.getDisponible() == false) {
+                if (au.getEstado() == EstadoAuto.BAJA) {
                     throw new IllegalStateException("El auto esta dado de baja o se ha vendido");
                 }else{
-                    au.setDisponible(false);
+                    au.setEstado(EstadoAuto.DISPONIBLE);
 
                 }
                 transaction.commit();
