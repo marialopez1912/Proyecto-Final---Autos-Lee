@@ -18,10 +18,10 @@ import mx.desarrollo.entity.Auto;
 import mx.desarrollo.entity.AutoId;
 import mx.desarrollo.entity.EstadoAuto;
 import org.primefaces.event.FlowEvent;
-
-import java.math.BigDecimal;
 import java.util.*;
 import java.io.Serializable;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 
 
 @Named("AutoBeanUI")
@@ -37,6 +37,8 @@ public class AutoBeanUI implements Serializable {
     private Auto autoSeleccionado;
     private String vinRegistrado;
     private boolean autoGuardado;
+    private BigDecimal ganancia = BigDecimal.ZERO;
+    private BigDecimal precioVenta = BigDecimal.ZERO;
 
     public AutoBeanUI() {
         loginHelper = new LoginHelper();
@@ -53,8 +55,35 @@ public class AutoBeanUI implements Serializable {
         auto.setId(new AutoId());
     }
 
-    public String onFlowProcess(FlowEvent event){
+    public String onFlowProcess(FlowEvent event) {
+        if ("confirmacion".equals(event.getNewStep())) {
+            calcular();
+        }
         return event.getNewStep();
+    }
+
+    private void calcular() {
+        if (auto == null || auto.getPrecioCompra() == null) {
+            ganancia = BigDecimal.ZERO;
+            precioVenta = BigDecimal.ZERO;
+            return;
+        }
+        BigDecimal porcentaje = auto.getPorcentajeGanancia() == null
+                ? BigDecimal.ZERO
+                : auto.getPorcentajeGanancia();
+        ganancia = auto.getPrecioCompra()
+                .multiply(porcentaje)
+                .divide(BigDecimal.valueOf(100), 2, RoundingMode.HALF_UP);
+        precioVenta = auto.getPrecioCompra().add(ganancia);
+        auto.setPrecioVenta(precioVenta);
+    }
+
+    public BigDecimal getGananciaCalculada() {
+        return ganancia;
+    }
+
+    public BigDecimal getPrecioVentaCalculado() {
+        return precioVenta;
     }
 
     public void guardar() {
@@ -77,6 +106,12 @@ public class AutoBeanUI implements Serializable {
                 auto.setId(new AutoId());
             }
 
+            if (auto.getId() == null) {
+                auto.setId(new AutoId());
+            }
+
+            calcular();
+
             AutoHelper.saveAuto(auto, administradorId);
 
             vinRegistrado = auto.getVin();
@@ -92,10 +127,7 @@ public class AutoBeanUI implements Serializable {
             auto = new Auto();
             auto.setId(new AutoId());
 
-        } catch(IllegalStateException e){
-            e.getMessage();
-        }
-        catch (Exception e) {
+        } catch (Exception e) {
             e.printStackTrace();
 
             FacesContext.getCurrentInstance().addMessage(null,
@@ -104,6 +136,11 @@ public class AutoBeanUI implements Serializable {
                             "Error",
                             "No se pudo registrar el auto"
                     ));
+
+            auto = new Auto();
+            auto.setId(new AutoId());
+            ganancia = BigDecimal.ZERO;
+            precioVenta = BigDecimal.ZERO;
         }
     }
 
@@ -223,12 +260,7 @@ public class AutoBeanUI implements Serializable {
     }
 
 
-    public BigDecimal getPrecioVentaCalculado(){
-        if(auto == null){
-            return null;
-        }
-        return AutoHelper.calcularPrecioVenta(auto.getPrecioCompra(), auto.getPorcentajeGanancia());
-    }
+
 
     public List<Auto> getListaAutos() {
         return listaAutos;
