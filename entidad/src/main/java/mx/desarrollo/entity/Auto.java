@@ -1,9 +1,6 @@
 package mx.desarrollo.entity;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.EmbeddedId;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import org.hibernate.annotations.ColumnDefault;
@@ -95,11 +92,20 @@ public class Auto {
     @NotNull
     @Column(name = "Tipo_Combustible", nullable = false, length = 60)
     private String tipoCombustible;
-
+/*
     @NotNull
-    @ColumnDefault("true")
+    @ColumnDefault("1")
     @Column(name = "Disponible", nullable = false)
-    private Boolean disponible = true;
+    private Boolean disponible;
+*/
+
+    @Size(max = 20)
+    @NotNull
+    @Enumerated(EnumType.STRING)
+    @ColumnDefault("'DISPONIBLE'")
+    @Column(name = "Estado", nullable = false, length = 20)
+    private EstadoAuto estado = EstadoAuto.DISPONIBLE;
+
 
     public AutoId getId() {
         return id;
@@ -244,7 +250,7 @@ public class Auto {
     public void setTipoCombustible(String tipoCombustible) {
         this.tipoCombustible = tipoCombustible;
     }
-
+/*
     public Boolean getDisponible() {
         return disponible;
     }
@@ -252,8 +258,13 @@ public class Auto {
     public void setDisponible(Boolean disponible) {
         this.disponible = disponible;
     }
-
-    public void setAdministradorIdAdministrador(Administrador admin) {
-        
+*/
+    public EstadoAuto getEstado() {
+        return estado;
     }
+
+    public void setEstado(EstadoAuto estado) {
+        this.estado = estado;
+    }
+
 }

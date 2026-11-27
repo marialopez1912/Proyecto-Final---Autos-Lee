@@ -3,6 +3,9 @@ package mx.desarrollo.entity;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 
+import java.math.BigDecimal;
+import java.time.LocalDate;
+
 @Entity
 @Table(name = "compra")
 public class Compra {
@@ -27,11 +30,11 @@ public class Compra {
 
     @NotNull
     @Column(name = "Fecha", nullable = false)
-    private java.time.LocalDate fecha;
+    private LocalDate fecha;
 
     @NotNull
     @Column(name = "Precio_Final", nullable = false, precision = 10, scale = 2)
-    private java.math.BigDecimal precioFinal;
+    private BigDecimal precioFinal;
 
     public CompraId getId() {
         return id;
@@ -57,19 +60,19 @@ public class Compra {
         this.usuarioIdUsuario = usuarioIdUsuario;
     }
 
-    public java.time.LocalDate getFecha() {
+    public LocalDate getFecha() {
         return fecha;
     }
 
-    public void setFecha(java.time.LocalDate fecha) {
+    public void setFecha(LocalDate fecha) {
         this.fecha = fecha;
     }
 
-    public java.math.BigDecimal getPrecioFinal() {
+    public BigDecimal getPrecioFinal() {
         return precioFinal;
     }
 
-    public void setPrecioFinal(java.math.BigDecimal precioFinal) {
+    public void setPrecioFinal(BigDecimal precioFinal) {
         this.precioFinal = precioFinal;
     }
 

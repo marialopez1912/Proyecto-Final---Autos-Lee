@@ -3,6 +3,9 @@ package mx.desarrollo.entity;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 
+import java.time.LocalDate;
+import java.time.LocalTime;
+
 @Entity
 @Table(name = "cita")
 public class Cita {
@@ -32,11 +35,11 @@ public class Cita {
 
     @NotNull
     @Column(name = "Fecha", nullable = false)
-    private java.time.LocalDate fecha;
+    private LocalDate fecha;
 
     @NotNull
     @Column(name = "Hora", nullable = false)
-    private java.time.LocalTime hora;
+    private LocalTime hora;
 
     public CitaId getId() {
         return id;
@@ -70,19 +73,19 @@ public class Cita {
         this.administradorIdAdministrador = administradorIdAdministrador;
     }
 
-    public java.time.LocalDate getFecha() {
+    public LocalDate getFecha() {
         return fecha;
     }
 
-    public void setFecha(java.time.LocalDate fecha) {
+    public void setFecha(LocalDate fecha) {
         this.fecha = fecha;
     }
 
-    public java.time.LocalTime getHora() {
+    public LocalTime getHora() {
         return hora;
     }
 
-    public void setHora(java.time.LocalTime hora) {
+    public void setHora(LocalTime hora) {
         this.hora = hora;
     }
 

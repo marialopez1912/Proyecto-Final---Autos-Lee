@@ -27,12 +27,12 @@ public class Defecto {
     @Size(max = 1000)
     @NotNull
     @Column(name = "Descripcion", nullable = false, length = 1000)
-    private java.lang.String descripcion;
+    private String descripcion;
 
     @NotNull
     @Lob
     @Column(name = "Tipo", nullable = false)
-    private java.lang.String tipo;
+    private String tipo;
 
     public DefectoId getId() {
         return id;
@@ -50,19 +50,19 @@ public class Defecto {
         this.auto = auto;
     }
 
-    public java.lang.String getDescripcion() {
+    public String getDescripcion() {
         return descripcion;
     }
 
-    public void setDescripcion(java.lang.String descripcion) {
+    public void setDescripcion(String descripcion) {
         this.descripcion = descripcion;
     }
 
-    public java.lang.String getTipo() {
+    public String getTipo() {
         return tipo;
     }
 
-    public void setTipo(java.lang.String tipo) {
+    public void setTipo(String tipo) {
         this.tipo = tipo;
     }
 

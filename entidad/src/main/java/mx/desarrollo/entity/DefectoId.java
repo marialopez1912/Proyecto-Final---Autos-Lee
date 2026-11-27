@@ -4,42 +4,47 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
 import jakarta.validation.constraints.NotNull;
 
+import java.io.Serial;
+import java.io.Serializable;
+import java.util.Objects;
+
 @Embeddable
-public class DefectoId implements java.io.Serializable {
-    private static final long serialVersionUID = -1L;
+public class DefectoId implements Serializable {
+    @Serial
+    private static final long serialVersionUID = 4671744747700475210L;
     @NotNull
     @Column(name = "Id_Defecto", nullable = false)
-    private java.lang.Integer idDefecto;
+    private Integer idDefecto;
 
     @NotNull
     @Column(name = "Auto_Id_Auto_Sistema", nullable = false)
-    private java.lang.Integer autoIdAutoSistema;
+    private Integer autoIdAutoSistema;
 
     @NotNull
     @Column(name = "Auto_Administrador_Id_Administrador", nullable = false)
-    private java.lang.Integer autoAdministradorIdAdministrador;
+    private Integer autoAdministradorIdAdministrador;
 
-    public java.lang.Integer getIdDefecto() {
+    public Integer getIdDefecto() {
         return idDefecto;
     }
 
-    public void setIdDefecto(java.lang.Integer idDefecto) {
+    public void setIdDefecto(Integer idDefecto) {
         this.idDefecto = idDefecto;
     }
 
-    public java.lang.Integer getAutoIdAutoSistema() {
+    public Integer getAutoIdAutoSistema() {
         return autoIdAutoSistema;
     }
 
-    public void setAutoIdAutoSistema(java.lang.Integer autoIdAutoSistema) {
+    public void setAutoIdAutoSistema(Integer autoIdAutoSistema) {
         this.autoIdAutoSistema = autoIdAutoSistema;
     }
 
-    public java.lang.Integer getAutoAdministradorIdAdministrador() {
+    public Integer getAutoAdministradorIdAdministrador() {
         return autoAdministradorIdAdministrador;
     }
 
-    public void setAutoAdministradorIdAdministrador(java.lang.Integer autoAdministradorIdAdministrador) {
+    public void setAutoAdministradorIdAdministrador(Integer autoAdministradorIdAdministrador) {
         this.autoAdministradorIdAdministrador = autoAdministradorIdAdministrador;
     }
 
@@ -48,13 +53,13 @@ public class DefectoId implements java.io.Serializable {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         DefectoId entity = (DefectoId) o;
-        return java.util.Objects.equals(this.idDefecto, entity.idDefecto) &&
-                java.util.Objects.equals(this.autoIdAutoSistema, entity.autoIdAutoSistema) &&
-                java.util.Objects.equals(this.autoAdministradorIdAdministrador, entity.autoAdministradorIdAdministrador);
+        return Objects.equals(this.idDefecto, entity.idDefecto) &&
+                Objects.equals(this.autoIdAutoSistema, entity.autoIdAutoSistema) &&
+                Objects.equals(this.autoAdministradorIdAdministrador, entity.autoAdministradorIdAdministrador);
     }
 
     @Override
     public int hashCode() {
-        return java.util.Objects.hash(idDefecto, autoIdAutoSistema, autoAdministradorIdAdministrador);
+        return Objects.hash(idDefecto, autoIdAutoSistema, autoAdministradorIdAdministrador);
     }
 }

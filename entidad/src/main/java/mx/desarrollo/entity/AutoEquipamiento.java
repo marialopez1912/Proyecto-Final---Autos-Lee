@@ -18,6 +18,4 @@ public class AutoEquipamiento {
     public void setId(AutoEquipamientoId id) {
         this.id = id;
     }
-
-
 }

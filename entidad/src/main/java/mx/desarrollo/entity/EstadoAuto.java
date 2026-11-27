@@ -7,4 +7,6 @@ public enum EstadoAuto {
     private final String etiqueta;
     EstadoAuto(String etiqueta){this.etiqueta = etiqueta;}
     public String getEtiqueta(){return etiqueta;}
+
+
 }

@@ -4,54 +4,59 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
 import jakarta.validation.constraints.NotNull;
 
+import java.io.Serial;
+import java.io.Serializable;
+import java.util.Objects;
+
 @Embeddable
-public class CompraId implements java.io.Serializable {
-    private static final long serialVersionUID = -1L;
+public class CompraId implements Serializable {
+    @Serial
+    private static final long serialVersionUID = -3851705272638001028L;
     @NotNull
     @Column(name = "Id_Compra", nullable = false)
-    private java.lang.Integer idCompra;
+    private Integer idCompra;
 
     @NotNull
     @Column(name = "Auto_Id_Auto_Sistema", nullable = false)
-    private java.lang.Integer autoIdAutoSistema;
+    private Integer autoIdAutoSistema;
 
     @NotNull
     @Column(name = "Auto_Administrador_Id_Administrador", nullable = false)
-    private java.lang.Integer autoAdministradorIdAdministrador;
+    private Integer autoAdministradorIdAdministrador;
 
     @NotNull
     @Column(name = "Usuario_Id_Usuario", nullable = false)
-    private java.lang.Integer usuarioIdUsuario;
+    private Integer usuarioIdUsuario;
 
-    public java.lang.Integer getIdCompra() {
+    public Integer getIdCompra() {
         return idCompra;
     }
 
-    public void setIdCompra(java.lang.Integer idCompra) {
+    public void setIdCompra(Integer idCompra) {
         this.idCompra = idCompra;
     }
 
-    public java.lang.Integer getAutoIdAutoSistema() {
+    public Integer getAutoIdAutoSistema() {
         return autoIdAutoSistema;
     }
 
-    public void setAutoIdAutoSistema(java.lang.Integer autoIdAutoSistema) {
+    public void setAutoIdAutoSistema(Integer autoIdAutoSistema) {
         this.autoIdAutoSistema = autoIdAutoSistema;
     }
 
-    public java.lang.Integer getAutoAdministradorIdAdministrador() {
+    public Integer getAutoAdministradorIdAdministrador() {
         return autoAdministradorIdAdministrador;
     }
 
-    public void setAutoAdministradorIdAdministrador(java.lang.Integer autoAdministradorIdAdministrador) {
+    public void setAutoAdministradorIdAdministrador(Integer autoAdministradorIdAdministrador) {
         this.autoAdministradorIdAdministrador = autoAdministradorIdAdministrador;
     }
 
-    public java.lang.Integer getUsuarioIdUsuario() {
+    public Integer getUsuarioIdUsuario() {
         return usuarioIdUsuario;
     }
 
-    public void setUsuarioIdUsuario(java.lang.Integer usuarioIdUsuario) {
+    public void setUsuarioIdUsuario(Integer usuarioIdUsuario) {
         this.usuarioIdUsuario = usuarioIdUsuario;
     }
 
@@ -60,14 +65,14 @@ public class CompraId implements java.io.Serializable {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         CompraId entity = (CompraId) o;
-        return java.util.Objects.equals(this.idCompra, entity.idCompra) &&
-                java.util.Objects.equals(this.autoIdAutoSistema, entity.autoIdAutoSistema) &&
-                java.util.Objects.equals(this.autoAdministradorIdAdministrador, entity.autoAdministradorIdAdministrador) &&
-                java.util.Objects.equals(this.usuarioIdUsuario, entity.usuarioIdUsuario);
+        return Objects.equals(this.idCompra, entity.idCompra) &&
+                Objects.equals(this.autoIdAutoSistema, entity.autoIdAutoSistema) &&
+                Objects.equals(this.autoAdministradorIdAdministrador, entity.autoAdministradorIdAdministrador) &&
+                Objects.equals(this.usuarioIdUsuario, entity.usuarioIdUsuario);
     }
 
     @Override
     public int hashCode() {
-        return java.util.Objects.hash(idCompra, autoIdAutoSistema, autoAdministradorIdAdministrador, usuarioIdUsuario);
+        return Objects.hash(idCompra, autoIdAutoSistema, autoAdministradorIdAdministrador, usuarioIdUsuario);
     }
 }
