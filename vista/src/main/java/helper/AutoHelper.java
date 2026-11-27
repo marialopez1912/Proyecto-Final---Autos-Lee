@@ -17,6 +17,8 @@ public class AutoHelper {
         ServiceFacadeLocator.getInstanceFacadeAuto().deactivateAuto(VIN);
     }
 
+    public static void registrarVenta(String VIN){ServiceFacadeLocator.getInstanceFacadeAuto().registrarVenta(VIN);}
+
     public static Auto lookForVIN(String VIN){ return ServiceFacadeLocator.getInstanceFacadeAuto().lookForVIN(VIN);}
 
     public static List<Auto> obtenerTodos() {

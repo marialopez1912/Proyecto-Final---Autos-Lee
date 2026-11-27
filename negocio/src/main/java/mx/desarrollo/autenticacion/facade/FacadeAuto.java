@@ -1,5 +1,6 @@
 package mx.desarrollo.autenticacion.facade;
 
+import com.google.protobuf.DescriptorProtos;
 import mx.desarrollo.autenticacion.delegate.DelegateAuto;
 import mx.desarrollo.entity.Auto;
 
@@ -18,6 +19,8 @@ public class FacadeAuto {
     }
 
     public void deactivateAuto(String VIN){delegateAuto.deactivateAuto(VIN);}
+
+    public void registrarVenta(String VIN){delegateAuto.registrarVenta(VIN);}
 
     public Auto lookForVIN(String VIN){return delegateAuto.lookForVIN(VIN);}
 

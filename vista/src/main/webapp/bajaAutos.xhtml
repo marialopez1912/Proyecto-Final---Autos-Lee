@@ -31,7 +31,7 @@
                 <p:column headerText="Marca"><h:outputText value="#{a.marca}"/></p:column>
                 <p:column headerText="Modelo"><h:outputText value="#{a.modelo}"/></p:column>
                 <p:column headerText="Año"><h:outputText value="#{a.anio}"/></p:column>
-                <p:column headerText="Estado"><h:outputText value="#{a.disponible ? 'A la venta' : 'Dado de baja'}"/></p:column>
+                <p:column headerText="Estado"><h:outputText value="#{a.estado.etiqueta}"/></p:column>
             </p:dataTable>
 
             <br />
