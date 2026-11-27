@@ -16,6 +16,7 @@ import jakarta.inject.Inject;
 import mx.desarrollo.entity.Administrador;
 import mx.desarrollo.entity.Auto;
 import mx.desarrollo.entity.AutoId;
+import mx.desarrollo.entity.EstadoAuto;
 import org.primefaces.event.FlowEvent;
 import java.util.*;
 import java.io.Serializable;
@@ -236,7 +237,7 @@ public class AutoBeanUI implements Serializable {
                FacesContext.getCurrentInstance().addMessage(null,
                        new FacesMessage(FacesMessage.SEVERITY_INFO, "Error",
                                "Seleccione un auto primero"));
-           }else if(autoSeleccionado.getDisponible() == false){
+           }else if(autoSeleccionado.getEstado() == EstadoAuto.BAJA){
                FacesContext.getCurrentInstance().addMessage(null,
                        new FacesMessage(FacesMessage.SEVERITY_INFO, "Error",
                                "El auto ya esta dado de baja"));
