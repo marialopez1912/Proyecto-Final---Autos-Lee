@@ -6,6 +6,8 @@ import jakarta.validation.constraints.Size;
 import org.hibernate.annotations.OnDelete;
 import org.hibernate.annotations.OnDeleteAction;
 
+import java.math.BigDecimal;
+
 @Entity
 @Table(name = "gasto")
 public class Gasto {
@@ -27,16 +29,16 @@ public class Gasto {
     @Size(max = 1000)
     @NotNull
     @Column(name = "Descripcion", nullable = false, length = 1000)
-    private java.lang.String descripcion;
+    private String descripcion;
 
     @NotNull
     @Lob
     @Column(name = "Tipo", nullable = false)
-    private java.lang.String tipo;
+    private String tipo;
 
     @NotNull
     @Column(name = "Monto", nullable = false, precision = 10, scale = 2)
-    private java.math.BigDecimal monto;
+    private BigDecimal monto;
 
     public GastoId getId() {
         return id;
@@ -54,27 +56,27 @@ public class Gasto {
         this.auto = auto;
     }
 
-    public java.lang.String getDescripcion() {
+    public String getDescripcion() {
         return descripcion;
     }
 
-    public void setDescripcion(java.lang.String descripcion) {
+    public void setDescripcion(String descripcion) {
         this.descripcion = descripcion;
     }
 
-    public java.lang.String getTipo() {
+    public String getTipo() {
         return tipo;
     }
 
-    public void setTipo(java.lang.String tipo) {
+    public void setTipo(String tipo) {
         this.tipo = tipo;
     }
 
-    public java.math.BigDecimal getMonto() {
+    public BigDecimal getMonto() {
         return monto;
     }
 
-    public void setMonto(java.math.BigDecimal monto) {
+    public void setMonto(BigDecimal monto) {
         this.monto = monto;
     }
 

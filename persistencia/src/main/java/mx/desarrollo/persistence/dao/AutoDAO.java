@@ -75,7 +75,37 @@ public class AutoDAO extends AbstractDAO<Auto> {
                 if (au.getEstado() == EstadoAuto.BAJA) {
                     throw new IllegalStateException("El auto esta dado de baja o se ha vendido");
                 }else{
-                    au.setEstado(EstadoAuto.DISPONIBLE);
+                    au.setEstado(EstadoAuto.BAJA);
+
+                }
+                transaction.commit();
+            }
+
+
+        } catch (Exception e) {
+            if (transaction.isActive()) {
+                transaction.rollback();
+            }
+            throw e;
+        }
+    }
+
+
+
+    public void registrarVenta(String VIN){
+        EntityTransaction transaction = entityManager.getTransaction();
+
+        try {
+            transaction.begin();
+            Auto au = buscarPorVIN(VIN);
+
+            if(au == null){
+                throw new IllegalStateException("No se ha encontrado el auto");
+            }else{
+                if (au.getEstado() == EstadoAuto.VENDIDO) {
+                    throw new IllegalStateException("El auto ya ha sido vendido");
+                }else{
+                    au.setEstado(EstadoAuto.VENDIDO);
 
                 }
                 transaction.commit();

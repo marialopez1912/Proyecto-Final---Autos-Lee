@@ -26,6 +26,8 @@ public class DelegateAuto {
         ServiceLocator.getInstanceAutoDAO().darDeBajaAuto(VIN);
     }
 
+    public void registrarVenta(String VIN){ServiceLocator.getInstanceAutoDAO().registrarVenta(VIN);}
+
     public List<Auto> obtenerTodos() {
         return ServiceLocator.getInstanceAutoDAO().obtenerTodos();
     }

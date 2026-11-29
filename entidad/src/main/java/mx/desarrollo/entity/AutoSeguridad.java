@@ -10,7 +10,6 @@ public class AutoSeguridad {
     @EmbeddedId
     private AutoSeguridadId id;
 
-
     public AutoSeguridadId getId() {
         return id;
     }

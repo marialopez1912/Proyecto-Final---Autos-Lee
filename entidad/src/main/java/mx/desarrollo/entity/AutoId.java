@@ -4,30 +4,35 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
 import jakarta.validation.constraints.NotNull;
 
+import java.io.Serial;
+import java.io.Serializable;
+import java.util.Objects;
+
 @Embeddable
-public class AutoId implements java.io.Serializable {
-    private static final long serialVersionUID = -1L;
+public class AutoId implements Serializable {
+    @Serial
+    private static final long serialVersionUID = -5230301233415718625L;
     @NotNull
     @Column(name = "Id_Auto_Sistema", nullable = false)
-    private java.lang.Integer idAutoSistema;
+    private Integer idAutoSistema;
 
     @NotNull
     @Column(name = "Administrador_Id_Administrador", nullable = false)
-    private java.lang.Integer administradorIdAdministrador;
+    private Integer administradorIdAdministrador;
 
-    public java.lang.Integer getIdAutoSistema() {
+    public Integer getIdAutoSistema() {
         return idAutoSistema;
     }
 
-    public void setIdAutoSistema(java.lang.Integer idAutoSistema) {
+    public void setIdAutoSistema(Integer idAutoSistema) {
         this.idAutoSistema = idAutoSistema;
     }
 
-    public java.lang.Integer getAdministradorIdAdministrador() {
+    public Integer getAdministradorIdAdministrador() {
         return administradorIdAdministrador;
     }
 
-    public void setAdministradorIdAdministrador(java.lang.Integer administradorIdAdministrador) {
+    public void setAdministradorIdAdministrador(Integer administradorIdAdministrador) {
         this.administradorIdAdministrador = administradorIdAdministrador;
     }
 
@@ -36,12 +41,12 @@ public class AutoId implements java.io.Serializable {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         AutoId entity = (AutoId) o;
-        return java.util.Objects.equals(this.idAutoSistema, entity.idAutoSistema) &&
-                java.util.Objects.equals(this.administradorIdAdministrador, entity.administradorIdAdministrador);
+        return Objects.equals(this.idAutoSistema, entity.idAutoSistema) &&
+                Objects.equals(this.administradorIdAdministrador, entity.administradorIdAdministrador);
     }
 
     @Override
     public int hashCode() {
-        return java.util.Objects.hash(idAutoSistema, administradorIdAdministrador);
+        return Objects.hash(idAutoSistema, administradorIdAdministrador);
     }
 }
