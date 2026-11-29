@@ -7,51 +7,339 @@
 <h:head>
     <title>Autos Lee-Venta de autos usados en Mexicali</title>
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
-        body { background-color: #f4f4f4; color: #333; }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            background-color: #e9e9e9;
+            color: #222222;
+        }
 
-        .navbar { display: flex; justify-content: space-between; align-items: center; background: #fff; padding: 15px 30px; border-bottom: 1px solid #ddd; position: relative; }
-        .logo { font-size: 24px; font-weight: bold; font-family: serif; }
-        .user-nav { display: flex; gap: 15px; align-items: center; }
-        .btn-logout { background-color: #d9534f; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 13px; font-weight: bold; }
-        .btn-logout:hover { background-color: #c9302c; }
-        .btn-reset { width: 100%; padding: 8px; background: #555; color: #fff; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; }
-        .menu-dropdown { position: relative; display: inline-block; }
-        .menu-btn { background: transparent; border: 1px solid #ccc; border-radius: 5px; padding: 7px 9px; cursor: pointer; display: flex; flex-direction: column; gap: 4px; justify-content: center; align-items: center; }
-        .menu-btn:hover { background-color: #f0f0f0; }
-        .menu-btn span { display: block; width: 20px; height: 2px; background-color: #333; border-radius: 2px; }
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #ffffff;
+            padding: 15px 30px;
+            border-bottom: 1px solid #d5d5d5;
+            position: relative;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            font-family: serif;
+            color: #222222;
+        }
+        .user-nav {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        .user-nav a {
+            text-decoration: none;
+            color: #333333;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        .user-nav a:hover {
+            color: #4ca608;
+            text-decoration: underline;
+        }
+        .btn-logout {
+            background-color: #d9534f;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+        }
+        .btn-logout:hover {
+            background-color: #c9302c;
+        }
+        .btn-reset {
+            width: 100%;
+            padding: 9px 14px;
+            background-color: #8b1a1a;
+            color: #ffffff;
+            border: 1px solid #6e1414;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+            margin-top: 6px;
+        }
+        .btn-reset:hover {
+            background-color: #6e1414;
+        }
 
-        .dropdown-content { display: none; position: absolute; right: 0; top: 100%; margin-top: 8px; background-color: #fff; min-width: 220px; box-shadow: 0 6px 16px rgba(0,0,0,0.15); border: 1px solid #ddd; border-radius: 6px; z-index: 1000; overflow: hidden; }
-        .dropdown-content.show { display: block; }
-        .dropdown-content a { display: flex; justify-content: space-between; align-items: center; padding: 11px 16px; text-decoration: none; color: #333; font-size: 14px; border-bottom: 1px solid #f0f0f0; }
-        .dropdown-content a:last-child { border-bottom: none; }
-        .dropdown-content a:hover { background-color: #f5f5f5; color: #000; font-weight: bold; }
+        .menu-dropdown {
+            position: relative;
+            display: inline-block;
+        }
+        .menu-btn {
+            background: transparent;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            padding: 7px 9px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            justify-content: center;
+            align-items: center;
+        }
+        .menu-btn:hover {
+            background-color: #f0f0f0;
+        }
+        .menu-btn span {
+            display: block;
+            width: 20px;
+            height: 2px;
+            background-color: #333;
+            border-radius: 2px;
+        }
 
-        .main-container { display: flex; max-width: 1300px; margin: 20px auto; gap: 20px; padding: 0 15px; }
-        .content-area { flex: 3; display: flex; flex-direction: column; gap: 25px; }
-        .sidebar { flex: 1; background: #e0e0e0; padding: 20px; border-radius: 8px; height: fit-content; }
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 100%;
+            margin-top: 8px;
+            background-color: #ffffff;
+            min-width: 220px;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+            border: 1px solid #d3d1c2;
+            border-radius: 6px;
+            z-index: 1000;
+            overflow: hidden;
+        }
+        .dropdown-content.show {
+            display: block;
+        }
+        .dropdown-content a,
+        .dropdown-content span {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 11px 16px;
+            text-decoration: none;
+            color: #333333;
+            font-size: 14px;
+            border-bottom: 1px solid #ecead9;
+            font-weight: normal;
+        }
+        .dropdown-content a:last-child,
+        .dropdown-content span:last-child {
+            border-bottom: none;
+        }
+        .dropdown-content a:hover,
+        .dropdown-content span:hover {
+            background-color: #f5f4ea;
+            color: #2e6b05;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .dropdown-header {
+            padding: 8px 16px 4px;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #2e6b05;
+            background: linear-gradient(180deg, #f9f8f2 0%, #ecead9 100%);
+        }
+        .dropdown-divider {
+            height: 1px;
+            background-color: #d3d1c2;
+            margin: 4px 0;
+        }
 
-        .hero-banner { display: flex; background: #d0d0d0; padding: 20px; border-radius: 8px; align-items: center; gap: 20px; }
-        .hero-img { width: 45%; border-radius: 6px; object-fit: cover; }
-        .hero-info { width: 55%; text-align: center; }
-        .hero-info h2 { font-size: 22px; margin-bottom: 15px; text-decoration: underline; }
-        .features { display: flex; justify-content: space-around; margin: 15px 0; font-size: 13px; font-weight: bold; }
-        .slogan { font-size: 18px; font-weight: bold; color: #0044cc; margin-top: 15px; }
+        .main-container {
+            display: flex;
+            max-width: 1300px;
+            margin: 30px auto;
+            gap: 24px;
+            padding: 0 20px;
+        }
+        .content-area {
+            flex: 3;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        .sidebar {
+            flex: 1;
+            background-color: #f5f4ea;
+            border: 1px solid #d3d1c2;
+            padding: 18px;
+            border-radius: 8px;
+            height: fit-content;
+        }
+        .sidebar .sidebar {
+            background-color: #f7f7f2;
+            border: 1px solid #dedcd0;
+            padding: 14px;
+            border-radius: 6px;
+        }
 
-        .catalog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
-        .car-card { background: #fff; padding: 15px; border-radius: 6px; border: 1px solid #ccc; display: flex; flex-direction: column; justify-content: space-between; }
-        .car-card img { width: 100%; height: 160px; object-fit: cover; border-radius: 4px; margin-bottom: 10px; }
-        .car-title { font-size: 14px; font-weight: bold; margin-bottom: 8px; height: 38px; }
-        .price-label { color: #666; font-size: 12px; }
-        .price-value { color: #b30000; font-weight: bold; font-size: 14px; margin-bottom: 5px; }
-        .rating { color: #333; margin-bottom: 15px; font-size: 12px; }
-        .btn-info { background: #d9d9d9; border: 1px solid #999; padding: 6px 12px; border-radius: 4px; cursor: pointer; align-self: flex-end; width: 100%; display: block; text-align: center; text-decoration: none; color: #333; font-size: 13px; }
+        .hero-banner {
+            display: flex;
+            background-color: #f5f4ea;
+            border: 1px solid #d3d1c2;
+            padding: 20px;
+            border-radius: 8px;
+            align-items: center;
+            gap: 24px;
+        }
+        .hero-img {
+            width: 45%;
+            border-radius: 6px;
+            object-fit: cover;
+            border: 1px solid #dcd9c8;
+        }
+        .hero-info {
+            width: 55%;
+            text-align: center;
+            background: transparent;
+            border: none;
+            padding: 10px 16px;
+        }
+        .hero-info h2 {
+            font-size: 22px;
+            margin-bottom: 12px;
+            color: #000000;
+            text-decoration: none;
+        }
+        .features {
+            display: flex;
+            justify-content: space-around;
+            margin: 16px 0;
+            font-size: 13px;
+            font-weight: bold;
+            color: #3a3832;
+            padding: 10px 0;
+            border-top: 1px solid #dcd9c8;
+            border-bottom: 1px solid #dcd9c8;
+        }
+        .slogan {
+            font-size: 17px;
+            font-weight: bold;
+            color: #2e6b05;
+            margin-top: 12px;
+        }
 
-        .sidebar-section { margin-bottom: 10px; }
-        .sidebar-title { font-size: 18px; font-weight: bold; margin-bottom: 12px; }
-        .filter-group { margin-bottom: 12px; }
-        .filter-group label { display: block; font-size: 13px; margin-bottom: 4px; }
-        .filter-group select { width: 100%; padding: 6px; border-radius: 4px; border: 1px solid #aaa; }
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+        .car-card {
+            background-color: #ffffff;
+            padding: 16px;
+            border-radius: 8px;
+            border: 1px solid #d3d1c2;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: box-shadow 0.2s;
+        }
+        .car-card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .car-card img {
+            width: 100%;
+            height: 165px;
+            object-fit: cover;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            border: 1px solid #e2e2d5;
+        }
+        .car-title {
+            font-size: 15px;
+            font-weight: bold;
+            color: #111111;
+            margin-bottom: 8px;
+            height: 38px;
+        }
+        .price-label {
+            color: #555555;
+            font-size: 12px;
+        }
+        .price-value {
+            color: #8b1a1a;
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        .rating {
+            color: #3a3832;
+            margin-bottom: 14px;
+            font-size: 12px;
+        }
+        .btn-info {
+            background-color: #4ca608;
+            border: 1px solid #3d8806;
+            padding: 8px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            align-self: flex-end;
+            width: 100%;
+            display: block;
+            text-align: center;
+            text-decoration: none;
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: bold;
+        }
+        .btn-info:hover {
+            background-color: #3f8c06;
+        }
+
+        .sidebar-section {
+            margin-bottom: 10px;
+        }
+        .sidebar-title {
+            background: linear-gradient(180deg, #f9f8f2 0%, #ecead9 100%);
+            border: 1px solid #dcd9c8;
+            border-radius: 6px;
+            padding: 10px 14px;
+            font-size: 16px;
+            font-weight: bold;
+            color: #3a3832;
+            margin-bottom: 12px;
+        }
+        .filter-group {
+            margin-bottom: 14px;
+        }
+        .filter-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: bold;
+            color: #333333;
+            margin-bottom: 6px;
+        }
+        .filter-group select {
+            width: 100%;
+            padding: 8px 10px;
+            border-radius: 6px;
+            border: 1px solid #689f38;
+            background-color: #ffffff;
+            font-size: 14px;
+            color: #222222;
+        }
+        .filter-group select:focus {
+            outline: none;
+            border-color: #4ca608;
+            box-shadow: 0 0 4px rgba(76, 166, 8, 0.35);
+        }
+        .filter-group input[type="range"] {
+            accent-color: #4ca608;
+        }
     </style>
 </h:head>
 
@@ -69,14 +357,23 @@
                     <span></span>
                 </button>
                 <div id="navDropdown" class="dropdown-content">
-                    <a href="#">Autos seminuevos <span>&gt;</span></a>
-                    <a href="#">Autos usados <span>&gt;</span></a>
-                    <a href="#">Vende tu auto <span>&gt;</span></a>
-                    <a href="#">Sucursales <span>&gt;</span></a>
-                    <a href="#">Guía de precio <span>&gt;</span></a>
-                    <a href="#">Crédito <span>&gt;</span></a>
-                    <a href="#">Promociones <span>&gt;</span></a>
+                    <div class="dropdown-header">Catálogo</div>
+                    <h:link outcome="/index.xhtml" value="Autos seminuevos" />
+                    <h:link outcome="/index.xhtml" value="Autos usados" />
+
+                    <div class="dropdown-divider"></div>
+
+                    <div class="dropdown-header">Servicios</div>
+                    <h:link outcome="/credito.xhtml" value="Crédito" />
+                    <h:link outcome="/venderAuto.xhtml" value="Vende tu auto" />
+
+                    <div class="dropdown-divider"></div>
+
+                    <div class="dropdown-header">Autos Lee</div>
+                    <h:link outcome="/promociones.xhtml" value="Promociones" />
+                    <h:link outcome="/sucursal.xhtml" value="Sucursal" />
                 </div>
+
             </div>
 
             <h:form rendered="#{not empty loginUI.usuario.nombre}" style="display: inline;">
@@ -105,7 +402,7 @@
 
             <section class="catalog-grid">
 
-                <div class="car-card" data-precio="230000">
+                <div class="car-card" data-precio="230000" data-tipo="seminuevo">
                     <img src="resources/images/nissan.png" alt="Nissan Pathfinder" />
                     <div class="car-title">Nissan Pathfinder (generación R52, 2013-2016)</div>
                     <div class="price-label">Precio</div>
@@ -117,7 +414,7 @@
                 </div>
 
 
-                <div class="car-card" data-precio="1280000">
+                <div class="car-card" data-precio="1280000" data-tipo="seminuevo">
                     <img src="resources/images/porche.png" alt="Porsche Cayenne" />
                     <div class="car-title">Porsche Cayenne (2019-2023)</div>
                     <div class="price-label">Precio</div>
@@ -128,7 +425,7 @@
                     </h:link>
                 </div>
 
-                <div class="car-card" data-precio="240000">
+                <div class="car-card" data-precio="240000" data-tipo="usado">
                     <img src="resources/images/bmw.png" alt="BMW Serie 3" />
                     <div class="car-title">BMW Serie 3 E30 (1982-1994)</div>
                     <div class="price-label">Precio</div>
@@ -220,6 +517,13 @@
             document.getElementById("modelo").value = "";
             document.getElementById("precio").value = 1500000;
             filtrar();
+        }
+        function filtrarTipo(tipo) {
+            document.getElementById("navDropdown").classList.remove("show");
+            document.querySelectorAll(".car-card").forEach(function(card) {
+                var tipos = card.dataset.tipo || "";
+                card.style.display = tipos.includes(tipo) ? "flex" : "none";
+            });
         }
     </script>
 
