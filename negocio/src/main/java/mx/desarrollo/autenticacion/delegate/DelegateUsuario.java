@@ -43,4 +43,11 @@ public class DelegateUsuario {
                 .getInstanceUsuarioDAO()
                 .obtenerTodos();
     }
+    public Usuario buscarPorCorreoOUsuario(String identificador) {
+        return ServiceLocator
+                .getInstanceUsuarioDAO()
+                .buscarPorCorreoOUsuario(identificador);
+    }
+
+
 }

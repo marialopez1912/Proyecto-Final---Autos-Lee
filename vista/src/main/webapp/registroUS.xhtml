@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml"
       xmlns:h="jakarta.faces.html"
-      xmlns:f="jakarta.faces.core">
+      xmlns:f="jakarta.faces.core"
+      xmlns:pt="jakarta.faces.passthrough">
 
 <h:head>
     <title>Autos Lee - Registro de usuarios</title>
@@ -175,43 +176,47 @@
             </div>
             <div class="card-body">
 
-                <h:messages globalOnly="true" styleClass="messages-container" infoClass="info-msg" errorClass="error-msg" />
-
+                <h:messages globalOnly="false" showSummary="true" showDetail="false"
+                            styleClass="messages-container" infoClass="info-msg" errorClass="error-msg" />
                 <h:form id="formRegistro">
                     <div class="form-grid">
 
                         <div class="form-group">
                             <label for="nombre">Nombre *</label>
-                            <h:inputText id="nombre" value="#{registroUsuario.nombre}" />
+                            <h:inputText id="nombre" value="#{registroUsuario.nombre}"
+                                         required="true" requiredMessage="El nombre es obligatorio."/>
                         </div>
 
                         <div class="form-group">
                             <label for="apellidoPaterno">Apellido Paterno *</label>
-                            <h:inputText id="apellidoPaterno" value="#{registroUsuario.apellidoPaterno}" />
+                            <h:inputText id="apellidoPaterno" value="#{registroUsuario.apellidoPaterno}"
+                                         required="true" requiredMessage="El apellido paterno es obligatorio."/>
                         </div>
 
                         <div class="form-group">
-                            <label for="apellidoMaterno">Apellido Materno</label>
-                            <h:inputText id="apellidoMaterno" value="#{registroUsuario.apellidoMaterno}" />
+                            <label for="apellidoMaterno">Apellido Materno*</label>
+                            <h:inputText id="apellidoMaterno" value="#{registroUsuario.apellidoMaterno}"
+                                         required="true" requiredMessage="El apellido materno es obligatorio."/>
                         </div>
 
                         <div class="form-group">
                             <label for="usuario">Usuario *</label>
-                            <h:inputText id="usuario" value="#{registroUsuario.usuario}" />
+                            <h:inputText id="usuario" value="#{registroUsuario.usuario}"
+                                         required="true" requiredMessage="El usuario es obligatorio."/>
                         </div>
 
                         <div class="form-group">
                             <label for="correo">E-mail *</label>
-                            <h:inputText id="correo" value="#{registroUsuario.correoElectronico}" />
+                            <h:inputText id="correo" value="#{registroUsuario.correoElectronico}"
+                                         required="true" requiredMessage="El correo electrónico es obligatorio."/>
                         </div>
 
                         <div class="form-group">
                             <label for="contrasenia">Contraseña *</label>
-                            <h:inputSecret id="contrasenia" value="#{registroUsuario.contrasenia}" />
-                        </div>
-
+                            <h:inputSecret id="contrasenia" value="#{registroUsuario.contrasenia}"
+                                           required="true" requiredMessage="La contraseña es obligatoria."/>
                     </div>
-
+                    </div>
                     <div>
                         <h:commandButton value="Registrar usuario" action="#{registroUsuario.registrar}" styleClass="btn-green" />
                     </div>

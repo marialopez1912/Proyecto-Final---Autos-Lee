@@ -33,7 +33,7 @@ public class RegistroUsuario implements Serializable {
         FacesContext context = FacesContext.getCurrentInstance();
 
 
-        if (esVacio(nombre) || esVacio(apellidoPaterno) || esVacio(usuario) ||
+        if (esVacio(nombre) || esVacio(apellidoPaterno) || esVacio(usuario) ||esVacio(apellidoMaterno)||
                 esVacio(correoElectronico) || esVacio(contrasenia)) {
 
             context.addMessage(null, new FacesMessage(
@@ -43,12 +43,29 @@ public class RegistroUsuario implements Serializable {
             ));
             return null;
         }
+        if (this.contrasenia.length() < 6) {
+            context.addMessage(null, new FacesMessage(
+                    FacesMessage.SEVERITY_ERROR,
+                    "La contraseña debe tener al menos 6 caracteres.",
+                    "Contraseña demasiado corta"
+            ));
+            return null;
+        }
 
         if (!Pattern.matches(EMAIL_REGEX, correoElectronico.trim())) {
             context.addMessage(null, new FacesMessage(
                     FacesMessage.SEVERITY_ERROR,
                     "Correo no válido",
                     "Ingresa una dirección de correo válida."
+            ));
+            return null;
+        }
+        Usuario existente = ServiceFacadeLocator.getInstanceFacadeUsuario().buscarPorCorreoOUsuario(this.correoElectronico.trim());
+        if (existente != null) {
+            context.addMessage(null, new FacesMessage(
+                    FacesMessage.SEVERITY_ERROR,
+                    "El correo electrónico ya está registrado.",
+                    "Correo duplicado"
             ));
             return null;
         }

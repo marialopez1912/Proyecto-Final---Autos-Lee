@@ -24,4 +24,8 @@ public class FacadeUsuario {
     public List<Usuario> obtenerTodos() {
         return delegateUsuario.obtenerTodos();
     }
+
+    public Usuario buscarPorCorreoOUsuario(String identificador) {
+        return delegateUsuario.buscarPorCorreoOUsuario(identificador);
+    }
 }
