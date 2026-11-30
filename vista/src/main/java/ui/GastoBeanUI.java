@@ -20,6 +20,7 @@ public class GastoBeanUI implements Serializable {
     private String tipo;
     private String descripcion;
     private BigDecimal monto;
+    private Auto auto;
     private List<Gasto> listaGastos = new ArrayList<>();
     private BigDecimal totalGastos = BigDecimal.ZERO;
     private BigDecimal precioVenta;
@@ -27,19 +28,19 @@ public class GastoBeanUI implements Serializable {
     public void buscar(){
         try{
             if(vin == null || vin.trim().isEmpty()){
+                limpiar();
                 FacesContext.getCurrentInstance().addMessage(null,
                         new FacesMessage(FacesMessage.SEVERITY_WARN, "Aviso", "Escribe un VIN"));
                 return;
             }
             cargar();
         }catch(IllegalStateException e){
-            listaGastos = new ArrayList<>();
-            totalGastos = BigDecimal.ZERO;
-            precioVenta = null;
+            limpiar();
             FacesContext.getCurrentInstance().addMessage(null,
                     new FacesMessage(FacesMessage.SEVERITY_WARN, "Aviso", e.getMessage()));
         }catch(Exception e){
             e.printStackTrace();
+            limpiar();
             FacesContext.getCurrentInstance().addMessage(null,
                     new FacesMessage(FacesMessage.SEVERITY_ERROR, "Error", "No se pudieron consultar los gastos"));
         }
@@ -47,9 +48,9 @@ public class GastoBeanUI implements Serializable {
 
     public void registrar(){
         try{
-            if(vin == null || vin.trim().isEmpty()){
+            if(auto == null || vin == null || vin.trim().isEmpty()){
                 FacesContext.getCurrentInstance().addMessage(null,
-                        new FacesMessage(FacesMessage.SEVERITY_WARN, "Aviso", "Ingrese un VIN para buscar"));
+                        new FacesMessage(FacesMessage.SEVERITY_WARN, "Aviso", "Busca un auto por VIN primero"));
                 return;
             }
             AutoHelper.registrarGasto(vin.trim(), tipo, descripcion, monto);
@@ -67,69 +68,52 @@ public class GastoBeanUI implements Serializable {
         }catch(Exception e){
             e.printStackTrace();
             FacesContext.getCurrentInstance().addMessage(null,
-                    new FacesMessage(FacesMessage.SEVERITY_ERROR, "Error", "No se pudo regstrar el gasto"));
+                    new FacesMessage(FacesMessage.SEVERITY_ERROR, "Error", "No se pudo registrar el gasto"));
         }
     }
 
     public void cargar(){
-        listaGastos = AutoHelper.obtenerGastos(vin.trim());
-        totalGastos = AutoHelper.totalGastos(vin.trim());
-        precioVenta = AutoHelper.lookForVIN(vin.trim()).getPrecioVenta();
+        String v = vin.trim();
+        // Si el VIN no existe, lookForVIN debería lanzar IllegalStateException
+        // (como ya lo manejas en buscar()). Si en cambio devuelve null, lo tratamos igual.
+        Auto encontrado = AutoHelper.lookForVIN(v);
+        if (encontrado == null) {
+            throw new IllegalStateException("No existe un auto con el VIN " + v);
+        }
+        auto = encontrado;
+        listaGastos = AutoHelper.obtenerGastos(v);
+        totalGastos = AutoHelper.totalGastos(v);
+        precioVenta = auto.getPrecioVenta();
     }
 
-    public String getVin() {
-        return vin;
+    private void limpiar(){
+        auto = null;
+        listaGastos = new ArrayList<>();
+        totalGastos = BigDecimal.ZERO;
+        precioVenta = null;
     }
 
-    public void setVin(String vin) {
-        this.vin = vin;
-    }
+    public Auto getAuto() { return auto; }
+    public void setAuto(Auto auto) { this.auto = auto; }
 
-    public String getTipo() {
-        return tipo;
-    }
+    public String getVin() { return vin; }
+    public void setVin(String vin) { this.vin = vin; }
 
-    public void setTipo(String tipo) {
-        this.tipo = tipo;
-    }
+    public String getTipo() { return tipo; }
+    public void setTipo(String tipo) { this.tipo = tipo; }
 
-    public String getDescripcion() {
-        return descripcion;
-    }
+    public String getDescripcion() { return descripcion; }
+    public void setDescripcion(String descripcion) { this.descripcion = descripcion; }
 
-    public void setDescripcion(String descripcion) {
-        this.descripcion = descripcion;
-    }
+    public BigDecimal getMonto() { return monto; }
+    public void setMonto(BigDecimal monto) { this.monto = monto; }
 
-    public BigDecimal getMonto() {
-        return monto;
-    }
+    public List<Gasto> getListaGastos() { return listaGastos; }
+    public void setListaGastos(List<Gasto> listaGastos) { this.listaGastos = listaGastos; }
 
-    public void setMonto(BigDecimal monto) {
-        this.monto = monto;
-    }
+    public BigDecimal getTotalGastos() { return totalGastos; }
+    public void setTotalGastos(BigDecimal totalGastos) { this.totalGastos = totalGastos; }
 
-    public List<Gasto> getListaGastos() {
-        return listaGastos;
-    }
-
-    public void setListaGastos(List<Gasto> listaGastos) {
-        this.listaGastos = listaGastos;
-    }
-
-    public BigDecimal getTotalGastos() {
-        return totalGastos;
-    }
-
-    public void setTotalGastos(BigDecimal totalGastos) {
-        this.totalGastos = totalGastos;
-    }
-
-    public BigDecimal getPrecioVenta() {
-        return precioVenta;
-    }
-
-    public void setPrecioVenta(BigDecimal precioVenta) {
-        this.precioVenta = precioVenta;
-    }
+    public BigDecimal getPrecioVenta() { return precioVenta; }
+    public void setPrecioVenta(BigDecimal precioVenta) { this.precioVenta = precioVenta; }
 }
