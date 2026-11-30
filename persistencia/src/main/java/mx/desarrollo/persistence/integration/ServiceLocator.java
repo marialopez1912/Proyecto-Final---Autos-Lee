@@ -11,6 +11,7 @@ public class ServiceLocator {
     private static AutoDAO autoDAO;
     private static AutoEquipamientoDAO autoEquipamientoDAO;
     private static AutoSeguridadDAO autoSeguridadDAO;
+    private static GastoDAO gastoDAO;
 
     private static EntityManager getEntityManager(){
         return HibernateUtil.getEntityManager();
@@ -50,5 +51,12 @@ public class ServiceLocator {
             autoSeguridadDAO = new AutoSeguridadDAO(getEntityManager());
         }
         return autoSeguridadDAO;
+    }
+
+    public static GastoDAO getInstanceGastoDAO(){
+        if(gastoDAO == null){
+            gastoDAO = new GastoDAO(getEntityManager());
+        }
+        return gastoDAO;
     }
 }

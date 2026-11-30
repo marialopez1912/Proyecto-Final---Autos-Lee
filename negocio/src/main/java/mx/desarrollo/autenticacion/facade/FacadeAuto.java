@@ -3,7 +3,9 @@ package mx.desarrollo.autenticacion.facade;
 import com.google.protobuf.DescriptorProtos;
 import mx.desarrollo.autenticacion.delegate.DelegateAuto;
 import mx.desarrollo.entity.Auto;
+import mx.desarrollo.entity.Gasto;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 public class FacadeAuto {
@@ -38,4 +40,13 @@ public class FacadeAuto {
 
         delegateAuto.guardarSeguridad(VIN, elementos);
     }
+
+    public void registrarGasto(String VIN, String tipo, String descripcion, BigDecimal monto){
+        delegateAuto.registrarGasto(VIN, tipo, descripcion, monto);
+    }
+
+    public List<Gasto> obtenerGastos(String VIN){
+        return delegateAuto.obtenerGastos(VIN);    }
+
+    public BigDecimal totalGastos(String VIN){ return delegateAuto.totalGastos(VIN);}
 }

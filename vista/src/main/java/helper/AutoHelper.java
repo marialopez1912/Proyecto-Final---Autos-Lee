@@ -2,7 +2,10 @@ package helper;
 
 import mx.desarrollo.autenticacion.integration.ServiceFacadeLocator;
 import mx.desarrollo.entity.Auto;
+import mx.desarrollo.entity.Gasto;
+import mx.desarrollo.persistence.integration.ServiceLocator;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 
@@ -33,5 +36,17 @@ public class AutoHelper {
 
     public static void guardarSeguridad(String VIN, List<String> elementos){
         ServiceFacadeLocator.getInstanceFacadeAuto().guardarSeguridad(VIN, elementos);
+    }
+
+    public static void registrarGasto(String VIN, String tipo, String descripcion, BigDecimal monto){
+        ServiceFacadeLocator.getInstanceFacadeAuto().registrarGasto(VIN, tipo, descripcion, monto);
+    }
+
+    public static List<Gasto> obtenerGastos(String VIN){
+        return ServiceFacadeLocator.getInstanceFacadeAuto().obtenerGastos(VIN);
+    }
+
+    public static BigDecimal totalGastos(String VIN){
+        return ServiceFacadeLocator.getInstanceFacadeAuto().totalGastos(VIN);
     }
 }

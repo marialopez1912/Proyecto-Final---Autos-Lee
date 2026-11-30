@@ -24,8 +24,8 @@ public class AutoDAO extends AbstractDAO<Auto> {
 
     public List<Auto> obtenerDisponibles(){
         return entityManager
-                .createQuery("SELECT a FROM Auto a WHERE a.estado = 'DISPONIBLE'", Auto.class)
-                .getResultList();
+                .createQuery("SELECT a FROM Auto a WHERE a.estado = :estado", Auto.class)
+                .setParameter("estado", EstadoAuto.DISPONIBLE).getResultList();
     }
 
     public void guardarAuto(Auto auto, Integer administradorId) {

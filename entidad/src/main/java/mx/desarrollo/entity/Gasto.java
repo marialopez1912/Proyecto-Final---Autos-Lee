@@ -10,10 +10,10 @@ import java.math.BigDecimal;
 
 @Entity
 @Table(name = "gasto")
-public class Gasto {
+public class  Gasto {
     @EmbeddedId
     private GastoId id;
-
+/*
     @MapsId("id")
     @JoinColumns({
             @JoinColumn(name = "Auto_Id_Auto_Sistema",
@@ -24,7 +24,7 @@ public class Gasto {
                     nullable = false)})
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @OnDelete(action = OnDeleteAction.CASCADE)
-    private Auto auto;
+    private Auto auto;*/
 
     @Size(max = 1000)
     @NotNull
@@ -32,7 +32,7 @@ public class Gasto {
     private String descripcion;
 
     @NotNull
-    @Lob
+    //@Lob
     @Column(name = "Tipo", nullable = false)
     private String tipo;
 
@@ -47,7 +47,7 @@ public class Gasto {
     public void setId(GastoId id) {
         this.id = id;
     }
-
+/*
     public Auto getAuto() {
         return auto;
     }
@@ -55,7 +55,7 @@ public class Gasto {
     public void setAuto(Auto auto) {
         this.auto = auto;
     }
-
+*/
     public String getDescripcion() {
         return descripcion;
     }

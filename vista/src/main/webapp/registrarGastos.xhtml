@@ -1,0 +1,69 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="jakarta.faces.core"
+      template="/panel.xhtml">
+
+<h:head>
+    <title>Registrar gastos</title>
+    <style>
+        .container{max-width: 900px; margin: 30px auto; padding: 0 16px;}
+        .buscador{display: flex; gap: 10px; margin-bottom: 20px;}
+    </style>
+</h:head>
+
+<h:body>
+
+
+
+        <h2>Registrar gastos de un auto mediante VIN</h2>
+
+        <h:form id="formGastos">
+            <p:messages id="messages" showDetail="true" closable="true" autoUpdate="true"/>
+            <div class="buscador">
+                <p:inputText id="vin" placeholder="Escribe un VIN" value="#{GastoBeanUI.vin}"/>
+                <p:commandButton value="Buscar" actionListener="#{GastoBeanUI.buscar()}" update="panelGastos"/>
+            </div>
+
+            <p:outputPanel id="panelGastos">
+                <p:panel header="Registrar gasto">
+                    <h:panelGrid columns="2">
+                        <p:outputLabel for="tipo" value="Tipo:"/>
+                        <p:selectOneMenu id="tipo" value="#{GastoBeanUI.tipo}">
+                            <f:selectItem itemLabel="Mecanico" itemValue="Mecanico"/>
+                            <f:selectItem itemLabel="Estetico" itemValue="Estetico"/>
+                        </p:selectOneMenu>
+
+                        <p:outputLabel for="descripcion" value="Descripcion:"/>
+                        <p:inputText id="descripcion" value="#{GastoBeanUI.descripcion}"/>
+                        <p:outputLabel for="monto" value="Monto:"/>
+                        <p:inputText id="monto" value="#{GastoBeanUI.monto}"/>
+                    </h:panelGrid>
+
+                    <p:commandButton value="Registrar gasto" actionListener="#{GastoBeanUI.registrar()}" update="panelGastos"/>
+
+                </p:panel>
+
+                <p:dataTable var="g" value="#{GastoBeanUI.listaGastos}" emptyMessage="No hay gastos registrados">
+                    <p:column headerText="Tipo"><h:outputText value="#{g.tipo}"/></p:column>
+                    <p:column headerText="Descripcion"><h:outputText value="#{g.descripcion}"/></p:column>
+                    <p:column headerText="Monto"><h:outputText value="#{g.monto}"><f:convertNumber type="currency" currencySymbol="$"/>
+                        </h:outputText>
+                    </p:column>
+                </p:dataTable>
+
+                <h:outputText value="Total de gastos: "/>
+                <h:outputText value="#{GastoBeanUI.totalGastos}">
+                    <f:convertNumber type="currency" currencySymbol="$"/>
+                </h:outputText>
+                <br/>
+                <h:outputText value="Precio de venta actual: "/>
+                <h:outputText value="#{GastoBeanUI.precioVenta}">
+                    <f:convertNumber type="currency" currencySymbol="$"/>
+                </h:outputText>
+            </p:outputPanel>
+        </h:form>
+</h:body>
+</html>

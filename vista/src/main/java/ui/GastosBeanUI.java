@@ -27,7 +27,6 @@ public class GastosBeanUI implements Serializable {
     private String mayor = "-";
 
     public String iniciar() {
-        // TODO: cuando exista el rol de administrador, validarlo aquí
         String r = loginUI.validarAdmin();
         if (r != null) return r;
         cargar();

@@ -4,6 +4,7 @@ import jakarta.persistence.EntityManager;
 import mx.desarrollo.entity.Gasto;
 import mx.desarrollo.persistence.persistence.AbstractDAO;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 public class GastoDAO extends AbstractDAO<Gasto> {
@@ -25,21 +26,34 @@ public class GastoDAO extends AbstractDAO<Gasto> {
                 .createQuery("SELECT a FROM Gasto a WHERE a.id.autoIdAutoSistema = :idAuto", Gasto.class)
                 .setParameter("idAuto", idAuto).getResultList();
     }
+/*
+    public void guardar(Integer idAuto, Integer Administrador_Id_Administrador, String descripcion, String tipo, BigDecimal monto){
 
-    public void guardar(Integer idAuto, String descripcion, String tipo, Integer monto){
         execute(em -> {
-            /*for(String texto : elementos){
-                GastoId id = new GastoId();
-                id.setGasto(texto);
-                id.setIdGasto(idAuto);
-
-                Gasto nuevo = new Gasto();
-                nuevo.setId(id);
-                em.persist(nuevo);
-            }*/
+            em.persist(gasto);
+            }
             return null;
         });
     }
+*/
+
+    public void guardar(Gasto gasto){
+        execute(em ->{
+            em.persist(gasto);
+            em.flush();
+            em.detach(gasto);
+            return null;
+        });
+    }
+
+    public BigDecimal sumarPorAuto(Integer idAuto){
+        BigDecimal total = entityManager
+                .createQuery("SELECT SUM(a.monto) FROM Gasto a WHERE a.id.autoIdAutoSistema = :idAuto", BigDecimal.class)
+                .setParameter("idAuto", idAuto).getSingleResult();
+        return total == null ? BigDecimal.ZERO : total;
+
+    }
+
 
     @Override
     public EntityManager getEntityManager() {
