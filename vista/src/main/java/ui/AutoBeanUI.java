@@ -231,17 +231,17 @@ public class AutoBeanUI implements Serializable {
 
 
     public void darDeBajaAuto(){
-       System.out.println("Intento de dar de baja");
+        System.out.println("Intento de dar de baja");
         try{
-           if(autoSeleccionado == null) {
-               FacesContext.getCurrentInstance().addMessage(null,
-                       new FacesMessage(FacesMessage.SEVERITY_INFO, "Error",
-                               "Seleccione un auto primero"));
-           }else if(autoSeleccionado.getEstado() == EstadoAuto.BAJA){
-               FacesContext.getCurrentInstance().addMessage(null,
-                       new FacesMessage(FacesMessage.SEVERITY_INFO, "Error",
-                               "El auto ya esta dado de baja"));
-           }else{
+            if(autoSeleccionado == null) {
+                FacesContext.getCurrentInstance().addMessage(null,
+                        new FacesMessage(FacesMessage.SEVERITY_INFO, "Error",
+                                "Seleccione un auto primero"));
+            }else if(autoSeleccionado.getEstado() == EstadoAuto.BAJA){
+                FacesContext.getCurrentInstance().addMessage(null,
+                        new FacesMessage(FacesMessage.SEVERITY_INFO, "Error",
+                                "El auto ya esta dado de baja"));
+            }else{
                 AutoHelper.deactivateAuto(autoSeleccionado.getVin());
                 FacesContext.getCurrentInstance().addMessage(null,
                         new FacesMessage(FacesMessage.SEVERITY_INFO, "Exito",
@@ -251,11 +251,11 @@ public class AutoBeanUI implements Serializable {
 
 
 
-       }catch(Exception e){
+        }catch(Exception e){
             FacesContext.getCurrentInstance().addMessage(null,
                     new FacesMessage(FacesMessage.SEVERITY_ERROR, "Error",
                             "Error al realizar la operacion"));
-       }
+        }
 
     }
 
