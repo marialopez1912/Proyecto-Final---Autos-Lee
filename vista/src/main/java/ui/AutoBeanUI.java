@@ -17,6 +17,7 @@ import mx.desarrollo.entity.Administrador;
 import mx.desarrollo.entity.Auto;
 import mx.desarrollo.entity.AutoId;
 import mx.desarrollo.entity.EstadoAuto;
+import org.primefaces.PrimeFaces;
 import org.primefaces.event.FlowEvent;
 import java.util.*;
 import java.io.Serializable;
@@ -40,6 +41,9 @@ public class AutoBeanUI implements Serializable {
     private BigDecimal ganancia = BigDecimal.ZERO;
     private BigDecimal precioVenta = BigDecimal.ZERO;
 
+    private List<Auto> autosFiltrados;
+    private Auto autoEditado;
+
     public AutoBeanUI() {
         loginHelper = new LoginHelper();
     }
@@ -53,6 +57,7 @@ public class AutoBeanUI implements Serializable {
     public void init() {
         auto = new Auto();
         auto.setId(new AutoId());
+        autoEditado = new Auto();
     }
 
     public String onFlowProcess(FlowEvent event) {
@@ -127,17 +132,16 @@ public class AutoBeanUI implements Serializable {
             auto = new Auto();
             auto.setId(new AutoId());
 
-        } catch (Exception e) {
+        } catch (IllegalStateException e) {
             e.printStackTrace();
 
             FacesContext.getCurrentInstance().addMessage(null,
                     new FacesMessage(
                             FacesMessage.SEVERITY_ERROR,
                             "Error",
-                            "No se pudo registrar el auto"
+                            e.getMessage()
                     ));
 
-            auto = new Auto();
             auto.setId(new AutoId());
             ganancia = BigDecimal.ZERO;
             precioVenta = BigDecimal.ZERO;
@@ -151,6 +155,7 @@ public class AutoBeanUI implements Serializable {
     }
 
     public void consultarAutos() {
+        autosFiltrados = null;
         try {
             listaAutos = AutoHelper.obtenerTodos();
 
@@ -202,6 +207,7 @@ public class AutoBeanUI implements Serializable {
     }
 
     public void buscar() {
+        autosFiltrados = null;
         System.out.println("Entro a buscar"); //solo para asegurar q funciona pq no quiere funcionar
         try {
             if (vinBusqueda == null || vinBusqueda.trim().isEmpty()) {
@@ -286,6 +292,70 @@ public class AutoBeanUI implements Serializable {
                             "Error al realizar la operacion"));
         }
 
+    }
+
+    public void prepararEdicion(){
+        System.out.print("Entro a editar");
+        if(autoSeleccionado == null){
+            FacesContext.getCurrentInstance().addMessage(null,
+                    new FacesMessage(FacesMessage.SEVERITY_WARN, "Aviso",
+                            "Seleccione un auto"));
+            return;
+        }
+        autoEditado = copiar(autoSeleccionado);
+        PrimeFaces.current().executeScript("PF('dlgEditar').show()");
+    }
+
+    private Auto copiar(Auto origen){
+        Auto copia = new Auto();
+        copia.setVin(origen.getVin());
+        copia.setMarca(origen.getMarca());
+        copia.setModelo(origen.getModelo());
+        copia.setVersion(origen.getVersion());
+        copia.setAnio(origen.getAnio());
+        copia.setPlaca(origen.getPlaca());
+        copia.setCarroceria(origen.getCarroceria());
+        copia.setTipoMotor(origen.getTipoMotor());
+        copia.setTipoCombustible(origen.getTipoCombustible());
+        copia.setCilindros(origen.getCilindros());
+        copia.setPotenciaMaxima(origen.getPotenciaMaxima());
+        copia.setTransmision(origen.getTransmision());
+        copia.setFrenos(origen.getFrenos());
+        copia.setSuspension(origen.getSuspension());
+        return copia;
+    }
+
+    public void guardarEdicion(){
+        try{
+            AutoHelper.editarAuto(autoEditado);
+            FacesContext.getCurrentInstance().addMessage(null,
+                    new FacesMessage(FacesMessage.SEVERITY_INFO, "Exito",
+                            "Auto actualizado"));
+            PrimeFaces.current().executeScript("PF('dlgEditar').hide()");
+            buscar();
+        }catch(IllegalStateException e){
+            FacesContext.getCurrentInstance().addMessage(null,
+                    new FacesMessage(FacesMessage.SEVERITY_WARN, "Aviso",
+                            e.getMessage()));
+        }catch(Exception e){
+            e.printStackTrace();
+            FacesContext.getCurrentInstance().addMessage(null,
+                    new FacesMessage(FacesMessage.SEVERITY_ERROR, "Error",
+                            "No se pudo actualizar el auto"));
+        }
+    }
+
+    public List<String> getMarcas(){
+        if(listaAutos == null) return new ArrayList<>();
+        return listaAutos.stream().map(Auto::getMarca).distinct().sorted().toList();
+    }
+
+    public Auto getAutoEditado() {
+        return autoEditado;
+    }
+
+    public void setAutoEditado(Auto autoEditado) {
+        this.autoEditado = autoEditado;
     }
 
     public List<Auto> getListaAutos() {

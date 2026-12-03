@@ -3,8 +3,8 @@ package helper;
 import mx.desarrollo.autenticacion.integration.ServiceFacadeLocator;
 import mx.desarrollo.entity.Auto;
 import mx.desarrollo.entity.Gasto;
-import mx.desarrollo.persistence.integration.ServiceLocator;
 
+import java.io.InputStream;
 import java.math.BigDecimal;
 import java.util.List;
 
@@ -48,5 +48,17 @@ public class AutoHelper {
 
     public static BigDecimal totalGastos(String VIN){
         return ServiceFacadeLocator.getInstanceFacadeAuto().totalGastos(VIN);
+    }
+
+    public static void editarAuto(Auto datos){
+        ServiceFacadeLocator.getInstanceFacadeAuto().editarAuto(datos);
+    }
+
+    public static void guardarImagen(String VIN, String nombre, InputStream contenido){
+        ServiceFacadeLocator.getInstanceFacadeAuto().guardarImagen(VIN, nombre, contenido);
+    }
+
+    public static List<String> obtenerImagenes(String VIN){
+        return ServiceFacadeLocator.getInstanceFacadeAuto().obtenerImagenes(VIN);
     }
 }

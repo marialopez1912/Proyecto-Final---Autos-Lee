@@ -8,108 +8,122 @@
 
     <ui:define name="contenidoAdmin">
 
-
-        <style>
-            /* Cursor tipo "mano" en las filas */
-            .ui-datatable tbody tr.ui-datatable-selectable {
-                cursor: pointer;
-                transition: background-color 0.15s ease;
-            }
-
-            .ui-datatable tbody tr.ui-datatable-selectable:hover {
-                background-color: #e3f2fd !important;
-            }
-            .ui-datatable tbody tr.ui-datatable-selectable:hover td {
-                color: #222 !important;
-            }
-
-            .ui-datatable tbody tr.ui-state-highlight,
-            .ui-datatable tbody tr.ui-state-highlight:hover {
-                background-color: #2e7d32 !important;
-                border-left: 5px solid #1b5e20;
-            }
-            .ui-datatable tbody tr.ui-state-highlight td,
-            .ui-datatable tbody tr.ui-state-highlight:hover td {
-                color: #100f0f !important;
-                font-weight: bold;
-            }
-        </style>
-
         <h1>Dar de baja autos</h1>
+        <p>Busca un vehículo por su VIN y gestiona su baja o su edición.</p>
 
-        <p>Busca un vehículo por su VIN y gestiona su baja.</p>
-
+        <!-- ===== FORMULARIO 1: búsqueda y tabla ===== -->
         <h:form id="formBuscar">
-
-            <p:messages id="messages" showDetail="true" closable="true"/>
+            <p:messages id="messages" showDetail="true" closable="true" autoUpdate="true"/>
 
             <p:panel header="Búsqueda de autos">
-
                 <div style="display:flex; gap:10px; margin-bottom:20px;">
-                    <p:inputText id="vin"
-                                 placeholder="Escribe un VIN"
-                                 value="#{AutoBeanUI.vinBusqueda}"
-                                 style="flex:1;"/>
-
-                    <p:commandButton value="Buscar"
-                                     icon="pi pi-search"
+                    <p:inputText id="vin" placeholder="Escribe un VIN"
+                                 value="#{AutoBeanUI.vinBusqueda}" style="flex:1;"/>
+                    <p:commandButton value="Buscar" icon="pi pi-search"
                                      actionListener="#{AutoBeanUI.buscar()}"
-                                     update="tablaAutos messages btnBaja"/>
+                                     update="tablaAutos btnBaja btnEditar"/>
                 </div>
 
-                <p:dataTable id="tablaAutos"
-                             var="a"
-                             value="#{AutoBeanUI.listaAutos}"
-                             selectionMode="single"
-                             selection="#{AutoBeanUI.autoSeleccionado}"
-                             rowKey="#{a.vin}"
-                             emptyMessage="No se encontraron autos">
+                <p:dataTable id="tablaAutos" var="a" value="#{AutoBeanUI.listaAutos}"
+                             selectionMode="single" selection="#{AutoBeanUI.autoSeleccionado}"
+                             rowKey="#{a.vin}" emptyMessage="No se encontraron autos">
 
-                    <p:ajax event="rowSelect" update=":formBuscar:btnBaja"/>
-                    <p:ajax event="rowUnselect" update=":formBuscar:btnBaja"/>
+                    <p:ajax event="rowSelect" update=":formBuscar:btnBaja :formBuscar:btnEditar"/>
+                    <p:ajax event="rowUnselect" update=":formBuscar:btnBaja :formBuscar:btnEditar"/>
 
-                    <p:column headerText="VIN">
-                        <h:outputText value="#{a.vin}"/>
-                    </p:column>
-                    <p:column headerText="Marca">
-                        <h:outputText value="#{a.marca}"/>
-                    </p:column>
-                    <p:column headerText="Modelo">
-                        <h:outputText value="#{a.modelo}"/>
-                    </p:column>
-                    <p:column headerText="Año">
-                        <h:outputText value="#{a.anio}"/>
-                    </p:column>
-                    <p:column headerText="Estado">
-                        <h:outputText value="#{a.estado.etiqueta}"/>
-                    </p:column>
+                    <p:column headerText="VIN"><h:outputText value="#{a.vin}"/></p:column>
+                    <p:column headerText="Marca"><h:outputText value="#{a.marca}"/></p:column>
+                    <p:column headerText="Modelo"><h:outputText value="#{a.modelo}"/></p:column>
+                    <p:column headerText="Año"><h:outputText value="#{a.anio}"/></p:column>
+                    <p:column headerText="Estado"><h:outputText value="#{a.estado.etiqueta}"/></p:column>
                 </p:dataTable>
 
                 <div style="text-align:center; margin-top:20px;">
-                    <p:commandButton id="btnBaja"
-                                     value="Dar de baja"
-                                     icon="pi pi-trash"
+                    <p:commandButton id="btnEditar" value="Editar" icon="pi pi-pencil"
+                                     actionListener="#{AutoBeanUI.prepararEdicion()}"
+                                     disabled="#{empty AutoBeanUI.autoSeleccionado}"
+                                     update=":formEditar"/>
+
+                    <p:commandButton id="btnBaja" value="Dar de baja" icon="pi pi-trash"
                                      actionListener="#{AutoBeanUI.darDeBajaAuto()}"
                                      disabled="#{empty AutoBeanUI.autoSeleccionado}"
-                                     update="tablaAutos messages btnBaja">
-                        <p:confirm header="Confirmar baja"
-                                   message="¿Seguro de dar de baja este auto? VIN: #{AutoBeanUI.autoSeleccionado.vin} | #{AutoBeanUI.autoSeleccionado.marca} #{AutoBeanUI.autoSeleccionado.modelo} #{AutoBeanUI.autoSeleccionado.anio}"
-                                   icon="pi pi-exclamation-triangle"/>
+                                     update="tablaAutos btnBaja btnEditar">
+                        <p:confirm header="Confirmar baja" icon="pi pi-exclamation-triangle"
+                                   message="¿Seguro de dar de baja este auto? VIN: #{AutoBeanUI.autoSeleccionado.vin} | #{AutoBeanUI.autoSeleccionado.marca} #{AutoBeanUI.autoSeleccionado.modelo} #{AutoBeanUI.autoSeleccionado.anio}"/>
                     </p:commandButton>
 
-                    <p:button value="Cancelar"
-                              outcome="panel.xhtml"
-                              icon="pi pi-times"
+                    <p:button value="Cancelar" outcome="panel.xhtml" icon="pi pi-times"
                               styleClass="ui-button-secondary"/>
                 </div>
-
             </p:panel>
 
             <p:confirmDialog global="true">
                 <p:commandButton value="Sí" type="button" styleClass="ui-confirmdialog-yes"/>
                 <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no"/>
             </p:confirmDialog>
+        </h:form>
 
+        <!-- ===== FORMULARIO 2: diálogo de edición (fuera del anterior) ===== -->
+        <h:form id="formEditar">
+            <p:dialog header="Editar auto" widgetVar="dlgEditar" modal="true" width="650" resizable="false">
+                <p:messages id="msgEditar" showDetail="true" closable="true" autoUpdate="true"/>
+                <h:outputText value="VIN: #{AutoBeanUI.autoEditado.vin}" style="font-weight:bold;"/>
+
+                <p:wizard flowListener="#{AutoBeanUI.onFlowProcess}" backLabel="Atrás" nextLabel="Siguiente">
+
+                    <p:tab id="identificacion" title="Identificación">
+                        <p:panelGrid columns="2" layout="grid" styleClass="ui-fluid">
+                            <p:outputLabel for="eMarca" value="Marca:"/>
+                            <p:inputText id="eMarca" value="#{AutoBeanUI.autoEditado.marca}"/>
+
+                            <p:outputLabel for="eModelo" value="Modelo:"/>
+                            <p:inputText id="eModelo" value="#{AutoBeanUI.autoEditado.modelo}"/>
+
+                            <p:outputLabel for="eVersion" value="Versión:"/>
+                            <p:inputText id="eVersion" value="#{AutoBeanUI.autoEditado.version}"/>
+
+                            <p:outputLabel for="eAnio" value="Año:"/>
+                            <p:inputText id="eAnio" value="#{AutoBeanUI.autoEditado.anio}"/>
+
+                            <p:outputLabel for="ePlaca" value="Placa:"/>
+                            <p:inputText id="ePlaca" value="#{AutoBeanUI.autoEditado.placa}"/>
+
+                            <p:outputLabel for="eCarroceria" value="Carrocería:"/>
+                            <p:inputText id="eCarroceria" value="#{AutoBeanUI.autoEditado.carroceria}"/>
+                        </p:panelGrid>
+                    </p:tab>
+
+                    <p:tab id="mecanicos" title="Información mecánica">
+                        <p:panelGrid columns="2" layout="grid" styleClass="ui-fluid">
+                            <p:outputLabel for="eTipoMotor" value="Tipo de motor:"/>
+                            <p:inputText id="eTipoMotor" value="#{AutoBeanUI.autoEditado.tipoMotor}"/>
+
+                            <p:outputLabel for="eTipoCombustible" value="Combustible:"/>
+                            <p:inputText id="eTipoCombustible" value="#{AutoBeanUI.autoEditado.tipoCombustible}"/>
+
+                            <p:outputLabel for="eCilindros" value="Cilindros:"/>
+                            <p:inputText id="eCilindros" value="#{AutoBeanUI.autoEditado.cilindros}"/>
+
+                            <p:outputLabel for="ePotencia" value="Potencia máxima:"/>
+                            <p:inputText id="ePotencia" value="#{AutoBeanUI.autoEditado.potenciaMaxima}"/>
+
+                            <p:outputLabel for="eTransmision" value="Transmisión:"/>
+                            <p:inputText id="eTransmision" value="#{AutoBeanUI.autoEditado.transmision}"/>
+
+                            <p:outputLabel for="eFrenos" value="Frenos:"/>
+                            <p:inputText id="eFrenos" value="#{AutoBeanUI.autoEditado.frenos}"/>
+
+                            <p:outputLabel for="eSuspension" value="Suspensión:"/>
+                            <p:inputText id="eSuspension" value="#{AutoBeanUI.autoEditado.suspension}"/>
+                        </p:panelGrid>
+
+                        <p:commandButton value="Guardar cambios"
+                                         actionListener="#{AutoBeanUI.guardarEdicion()}"
+                                         update="@form :formBuscar:tablaAutos"/>
+                        <p:commandButton value="Cancelar" type="button" onclick="PF('dlgEditar').hide()"/>
+                    </p:tab>
+                </p:wizard>
+            </p:dialog>
         </h:form>
 
     </ui:define>

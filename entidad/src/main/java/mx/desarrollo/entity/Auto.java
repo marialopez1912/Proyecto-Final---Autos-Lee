@@ -250,15 +250,15 @@ public class Auto {
     public void setTipoCombustible(String tipoCombustible) {
         this.tipoCombustible = tipoCombustible;
     }
-/*
-    public Boolean getDisponible() {
-        return disponible;
-    }
+    /*
+        public Boolean getDisponible() {
+            return disponible;
+        }
 
-    public void setDisponible(Boolean disponible) {
-        this.disponible = disponible;
-    }
-*/
+        public void setDisponible(Boolean disponible) {
+            this.disponible = disponible;
+        }
+    */
     public EstadoAuto getEstado() {
         return estado;
     }

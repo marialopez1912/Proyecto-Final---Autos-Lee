@@ -15,6 +15,7 @@
     <class>mx.desarrollo.entity.AutoSeguridad</class>
     <class>mx.desarrollo.entity.Gasto</class>
     <class>mx.desarrollo.entity.Compra</class>
+    <class>mx.desarrollo.entity.AutoImagen</class>
 
     <properties>
       <property name="hibernate.connection.driver_class"

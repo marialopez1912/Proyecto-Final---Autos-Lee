@@ -26,18 +26,33 @@
                                  update="tablaAutos messages"
                                  style="margin-bottom: 15px;"/>
 
-                <p:dataTable id="tablaAutos"
+                <p:dataTable id="tablaAutos" widgetVar="tablaAutos"
                              value="#{AutoBeanUI.listaAutos}"
                              var="auto"
                              paginator="true"
                              rows="5"
                              emptyMessage="No hay autos registrados."
+                             filteredValue="#{AutoBeanUI.autosFiltrados}" sortBy="#{auto.precioVenta}" sortOrder="descending"
                              responsiveLayout="scroll"
                              paginatorPosition="bottom">
 
-                    <p:column headerText="ID">
+                    <p:column headerText="ID" sortBy="#{auto.id.idAutoSistema}">
                         <h:outputText value="#{auto.id.idAutoSistema}"/>
                     </p:column>
+
+
+
+                    <p:column headerText="Marca" sortBy="#{auto.marca}" filterBy="#{auto.marca}" filterMatchMode="exact">
+                        <f:facet name="filter">
+                            <p:selectOneMenu onchange="PF('tablaAuto').filter()">
+                                <f:selectItem itemLabel="Todas" itemValue="#{null}" noSelectionOption="true"/>
+                                <f:selectItems value="#{AutoBeanUI.marcas}"/>
+                            </p:selectOneMenu>
+                        </f:facet>
+                        <h:outputText value="#{auto.marca}"/>
+                    </p:column>
+
+
 
                     <p:column headerText="Marca">
                         <h:outputText value="#{auto.marca}"/>
@@ -63,11 +78,9 @@
                         <h:outputText value="#{auto.placa}"/>
                     </p:column>
 
-                    <p:column headerText="Precio de venta">
+                    <p:column headerText="Precio de venta" sortBy="#{auto.precioVenta}">
                         <h:outputText value="#{auto.precioVenta}">
-                            <f:convertNumber type="currency"
-                                             currencySymbol="$"
-                                             locale="es_MX"/>
+                            <f:convertNumber type="currency" currencySymbol="$"/>
                         </h:outputText>
                     </p:column>
 

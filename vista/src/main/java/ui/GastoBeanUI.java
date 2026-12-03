@@ -74,8 +74,6 @@ public class GastoBeanUI implements Serializable {
 
     public void cargar(){
         String v = vin.trim();
-        // Si el VIN no existe, lookForVIN debería lanzar IllegalStateException
-        // (como ya lo manejas en buscar()). Si en cambio devuelve null, lo tratamos igual.
         Auto encontrado = AutoHelper.lookForVIN(v);
         if (encontrado == null) {
             throw new IllegalStateException("No existe un auto con el VIN " + v);

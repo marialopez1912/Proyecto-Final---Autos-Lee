@@ -10,9 +10,25 @@
 
         <h1>Equipamiento del auto</h1>
 
+
         <h:form id="formEquipamiento">
 
             <p:messages id="messages" showDetail="true" closable="true" autoUpdate="true"/>
+
+            <!--Cargar imagenes-->
+            <p:panel title="Fotografías">
+                <p:outputPanel id="panelFotos">
+                    <p:fileUpload listener="#{AutoExtrasBeanUI.subirImagen}" mode="advanced"
+                                  multiple="true" auto="true" label="Elegir fotos"
+                                  allowTypes="/(\.|\/)(gif|jpe?g|png|webp)$/" sizeLimit="5000000"
+                                  update="panelFotos"/>
+
+                    <ui:repeat value="#{AutoExtrasBeanUI.imagenes}" var="img">
+                        <img src="#{request.contextPath}/imagenes/#{img}" width="180"
+                             style="margin:6px; border-radius:6px;"/>
+                    </ui:repeat>
+                </p:outputPanel>
+            </p:panel>
 
             <p:panel header="Equipamiento Tecnologico">
                 <p:selectManyCheckbox value="#{AutoExtrasBeanUI.equipamientoSeleccionado}" layout="grid" columns="2">

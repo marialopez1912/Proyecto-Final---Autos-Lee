@@ -12,13 +12,16 @@ import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
+import org.primefaces.component.fileupload.FileUpload;
+import org.primefaces.event.FileUploadEvent;
+import org.primefaces.model.file.UploadedFile;
 
-
+import java.io.InputStream;
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.InputMismatchException;
 import java.util.List;
-
-
+import java.util.Locale;
 
 
 @Named("AutoExtrasBeanUI")
@@ -35,6 +38,7 @@ public class AutoExtrasBeanUI implements Serializable {
     private List<String> opcionesSeguridad;
     private List<String> seguridadSeleccionado;
     private List<String> seguridadExtra;
+    private List<String> imagenes = new ArrayList<>();
 
     /**
      * Metodo postconstructor todo lo que este dentro de este metodo
@@ -190,6 +194,40 @@ public class AutoExtrasBeanUI implements Serializable {
         }
     }
 
+    public void subirImagen(FileUploadEvent event){
+        try{
+            String vin = autoBeanUI.getVinRegistrado();
+            if(vin == null || vin.trim().isEmpty()){
+                FacesContext.getCurrentInstance().addMessage(null,
+                        new FacesMessage(FacesMessage.SEVERITY_WARN, "Aviso", "No se ha encontrado el auto"));
+                return;
+            }
+            UploadedFile archivo = event.getFile();
+            try(InputStream in = archivo.getInputStream()){
+                AutoHelper.guardarImagen(vin, archivo.getFileName(), in);
+            }
+            imagenes = AutoHelper.obtenerImagenes(vin);
+            FacesContext.getCurrentInstance().addMessage(null,
+                    new FacesMessage(FacesMessage.SEVERITY_INFO, "Exito", "Imagenes cargadas: " + archivo.getFileName()));
+        }catch(IllegalStateException e){
+            FacesContext.getCurrentInstance().addMessage(null,
+                    new FacesMessage(FacesMessage.SEVERITY_WARN, "Aviso", e.getMessage()));
+        }catch (Exception e){
+            e.printStackTrace();
+            FacesContext.getCurrentInstance().addMessage(null,
+                    new FacesMessage(FacesMessage.SEVERITY_ERROR, "Error", "No se pudieron cargar las imagenes"));
+        }
+    }
+
+    public void cargarImagenes(){
+        try{
+            String vin = autoBeanUI.getVinRegistrado();
+            imagenes = (vin == null || vin.trim().isEmpty()) ? new ArrayList<>() : AutoHelper.obtenerImagenes(vin);
+        }catch(Exception e){
+            imagenes = new ArrayList<>();
+        }
+    }
+
     public List<String> getOpcionesEquipamiento() {
         return opcionesEquipamiento;
     }
@@ -236,5 +274,13 @@ public class AutoExtrasBeanUI implements Serializable {
 
     public void setSeguridadExtra(List<String> seguridadExtra) {
         this.seguridadExtra = seguridadExtra;
+    }
+
+    public List<String> getImagenes() {
+        return imagenes;
+    }
+
+    public void setImagenes(List<String> imagenes) {
+        this.imagenes = imagenes;
     }
 }
