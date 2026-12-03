@@ -225,3 +225,40 @@ body {
 }
 
 .ui-selectonebutton .ui-button:focus { outline: none; }
+
+/* ---------- Tablas responsivas ---------- */
+
+.tabla-responsive {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Mantener el ancho de las columnas */
+.tabla-responsive .ui-datatable-tablewrapper table {
+    min-width: 700px;
+}
+
+/* Barra de desplazamiento */
+.tabla-responsive::-webkit-scrollbar {
+    height: 8px;
+}
+
+.tabla-responsive::-webkit-scrollbar-thumb {
+    background-color: #999;
+    border-radius: 10px;
+}
+
+.tabla-responsive::-webkit-scrollbar-track {
+    background-color: #eeeeee;
+}
+
+/* Celulares */
+@media (max-width: 700px) {
+    .tabla-responsive {
+        width: 100%;
+    }
+}

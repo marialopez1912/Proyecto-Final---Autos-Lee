@@ -18,6 +18,8 @@
         <h:form>
             <p:panel header="Administradores registrados">
 
+
+                <div class="tabla-responsive">
                 <p:dataTable value="#{administradoresUI.administradores}"
                              var="admin"
                              emptyMessage="No hay administradores registrados."
@@ -52,6 +54,7 @@
                     </p:column>
 
                 </p:dataTable>
+                </div>
             </p:panel>
         </h:form>
 

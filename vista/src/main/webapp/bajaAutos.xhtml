@@ -25,8 +25,11 @@
                 </div>
 
                 <p:dataTable id="tablaAutos" var="a" value="#{AutoBeanUI.listaAutos}"
-                             selectionMode="single" selection="#{AutoBeanUI.autoSeleccionado}"
-                             rowKey="#{a.vin}" emptyMessage="No se encontraron autos">
+                             selectionMode="single"
+                             selection="#{AutoBeanUI.autoSeleccionado}"
+                             rowKey="#{a.vin}"
+                             emptyMessage="No se encontraron autos"
+                             responsiveLayout="scroll">
 
                     <p:ajax event="rowSelect" update=":formBuscar:btnBaja :formBuscar:btnEditar"/>
                     <p:ajax event="rowUnselect" update=":formBuscar:btnBaja :formBuscar:btnEditar"/>

@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml"
       xmlns:h="jakarta.faces.html"
@@ -5,7 +6,8 @@
       xmlns:ui="jakarta.faces.facelets">
 
 <h:head>
-    <title>Autos Lee-Venta de autos usados en Mexicali</title>
+    <title>Autos Lee - Venta de autos usados en Mexicali</title>
+
     <style>
         * {
             box-sizing: border-box;
@@ -13,95 +15,74 @@
             padding: 0;
             font-family: Arial, sans-serif;
         }
+
         body {
             background-color: #e9e9e9;
-            color: #222222;
+            color: #222;
         }
 
         .navbar {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: #ffffff;
+            background: #fff;
             padding: 15px 30px;
             border-bottom: 1px solid #d5d5d5;
             position: relative;
         }
+
         .logo {
             font-size: 24px;
             font-weight: bold;
             font-family: serif;
-            color: #222222;
+            color: #222;
+            text-decoration: none;
         }
+
         .user-nav {
             display: flex;
             gap: 15px;
             align-items: center;
         }
+
         .user-nav a {
             text-decoration: none;
-            color: #333333;
+            color: #333;
             font-size: 14px;
             font-weight: bold;
         }
+
         .user-nav a:hover {
             color: #4ca608;
-            text-decoration: underline;
         }
+
         .btn-logout {
-            background-color: #d9534f;
+            background: #d9534f;
             color: white;
             border: none;
             padding: 6px 12px;
             border-radius: 4px;
             cursor: pointer;
-            font-size: 13px;
-            font-weight: bold;
-        }
-        .btn-logout:hover {
-            background-color: #c9302c;
-        }
-        .btn-reset {
-            width: 100%;
-            padding: 9px 14px;
-            background-color: #8b1a1a;
-            color: #ffffff;
-            border: 1px solid #6e1414;
-            border-radius: 6px;
-            cursor: pointer;
-            font-weight: bold;
-            font-size: 14px;
-            margin-top: 6px;
-        }
-        .btn-reset:hover {
-            background-color: #6e1414;
         }
 
         .menu-dropdown {
             position: relative;
-            display: inline-block;
         }
+
         .menu-btn {
             background: transparent;
             border: 1px solid #ccc;
             border-radius: 5px;
             padding: 7px 9px;
             cursor: pointer;
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-            justify-content: center;
-            align-items: center;
         }
-        .menu-btn:hover {
-            background-color: #f0f0f0;
-        }
+
         .menu-btn span {
             display: block;
             width: 20px;
             height: 2px;
-            background-color: #333;
-            border-radius: 2px;
+            background: #333;
+            margin: 4px 0;
         }
 
         .dropdown-content {
@@ -110,53 +91,37 @@
             right: 0;
             top: 100%;
             margin-top: 8px;
-            background-color: #ffffff;
+            background: white;
             min-width: 220px;
-            box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+            box-shadow: 0 6px 16px rgba(0,0,0,.15);
             border: 1px solid #d3d1c2;
             border-radius: 6px;
             z-index: 1000;
-            overflow: hidden;
         }
+
         .dropdown-content.show {
             display: block;
         }
-        .dropdown-content a,
-        .dropdown-content span {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+
+        .dropdown-content a {
+            display: block;
             padding: 11px 16px;
             text-decoration: none;
-            color: #333333;
+            color: #333;
             font-size: 14px;
-            border-bottom: 1px solid #ecead9;
-            font-weight: normal;
         }
-        .dropdown-content a:last-child,
-        .dropdown-content span:last-child {
-            border-bottom: none;
-        }
-        .dropdown-content a:hover,
-        .dropdown-content span:hover {
-            background-color: #f5f4ea;
+
+        .dropdown-content a:hover {
+            background: #f5f4ea;
             color: #2e6b05;
-            font-weight: bold;
-            text-decoration: none;
         }
+
         .dropdown-header {
-            padding: 8px 16px 4px;
+            padding: 8px 16px;
             font-size: 11px;
             font-weight: bold;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
             color: #2e6b05;
-            background: linear-gradient(180deg, #f9f8f2 0%, #ecead9 100%);
-        }
-        .dropdown-divider {
-            height: 1px;
-            background-color: #d3d1c2;
-            margin: 4px 0;
+            background: #f5f4ea;
         }
 
         .main-container {
@@ -166,179 +131,220 @@
             gap: 24px;
             padding: 0 20px;
         }
+
         .content-area {
             flex: 3;
             display: flex;
             flex-direction: column;
             gap: 24px;
+            min-width: 0;
         }
+
         .sidebar {
             flex: 1;
-            background-color: #f5f4ea;
+            background: #f5f4ea;
             border: 1px solid #d3d1c2;
             padding: 18px;
             border-radius: 8px;
             height: fit-content;
         }
-        .sidebar .sidebar {
-            background-color: #f7f7f2;
-            border: 1px solid #dedcd0;
-            padding: 14px;
-            border-radius: 6px;
-        }
 
         .hero-banner {
             display: flex;
-            background-color: #f5f4ea;
+            background: #f5f4ea;
             border: 1px solid #d3d1c2;
             padding: 20px;
             border-radius: 8px;
             align-items: center;
             gap: 24px;
         }
+
         .hero-img {
             width: 45%;
             border-radius: 6px;
             object-fit: cover;
-            border: 1px solid #dcd9c8;
         }
+
         .hero-info {
             width: 55%;
             text-align: center;
-            background: transparent;
-            border: none;
             padding: 10px 16px;
         }
+
         .hero-info h2 {
             font-size: 22px;
             margin-bottom: 12px;
-            color: #000000;
-            text-decoration: none;
         }
+
         .features {
             display: flex;
             justify-content: space-around;
             margin: 16px 0;
             font-size: 13px;
             font-weight: bold;
-            color: #3a3832;
             padding: 10px 0;
             border-top: 1px solid #dcd9c8;
             border-bottom: 1px solid #dcd9c8;
         }
+
         .slogan {
             font-size: 17px;
             font-weight: bold;
             color: #2e6b05;
-            margin-top: 12px;
         }
 
         .catalog-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 18px;
         }
+
         .car-card {
-            background-color: #ffffff;
+            background: white;
             padding: 16px;
             border-radius: 8px;
             border: 1px solid #d3d1c2;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            transition: box-shadow 0.2s;
+            gap: 8px;
         }
-        .car-card:hover {
-            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-        }
+
         .car-card img {
             width: 100%;
             height: 165px;
             object-fit: cover;
             border-radius: 6px;
             margin-bottom: 12px;
-            border: 1px solid #e2e2d5;
         }
+
         .car-title {
             font-size: 15px;
             font-weight: bold;
-            color: #111111;
+            color: #111;
             margin-bottom: 8px;
-            height: 38px;
         }
+
         .price-label {
-            color: #555555;
+            color: #555;
             font-size: 12px;
         }
+
         .price-value {
             color: #8b1a1a;
             font-weight: bold;
             font-size: 14px;
-            margin-bottom: 5px;
-        }
-        .rating {
-            color: #3a3832;
-            margin-bottom: 14px;
-            font-size: 12px;
-        }
-        .btn-info {
-            background-color: #4ca608;
-            border: 1px solid #3d8806;
-            padding: 8px 14px;
-            border-radius: 6px;
-            cursor: pointer;
-            align-self: flex-end;
-            width: 100%;
-            display: block;
-            text-align: center;
-            text-decoration: none;
-            color: #ffffff;
-            font-size: 13px;
-            font-weight: bold;
-        }
-        .btn-info:hover {
-            background-color: #3f8c06;
         }
 
-        .sidebar-section {
-            margin-bottom: 10px;
+        .btn-info {
+            background: #4ca608;
+            border: 1px solid #3d8806;
+            padding: 9px 14px;
+            border-radius: 6px;
+            text-align: center;
+            text-decoration: none;
+            color: white;
+            font-size: 13px;
+            font-weight: bold;
+            display: block;
+            margin-top: 10px;
         }
+
+        .btn-info:hover {
+            background: #3f8c06;
+        }
+
         .sidebar-title {
-            background: linear-gradient(180deg, #f9f8f2 0%, #ecead9 100%);
+            background: #ecead9;
             border: 1px solid #dcd9c8;
             border-radius: 6px;
             padding: 10px 14px;
             font-size: 16px;
             font-weight: bold;
-            color: #3a3832;
             margin-bottom: 12px;
         }
+
         .filter-group {
             margin-bottom: 14px;
         }
+
         .filter-group label {
             display: block;
             font-size: 13px;
             font-weight: bold;
-            color: #333333;
             margin-bottom: 6px;
         }
-        .filter-group select {
+
+        .filter-group select,
+        .filter-group input {
             width: 100%;
-            padding: 8px 10px;
+            padding: 8px;
             border-radius: 6px;
             border: 1px solid #689f38;
-            background-color: #ffffff;
-            font-size: 14px;
-            color: #222222;
         }
-        .filter-group select:focus {
-            outline: none;
-            border-color: #4ca608;
-            box-shadow: 0 0 4px rgba(76, 166, 8, 0.35);
+
+        .btn-reset {
+            width: 100%;
+            padding: 9px;
+            background: #8b1a1a;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
         }
-        .filter-group input[type="range"] {
-            accent-color: #4ca608;
+
+        .empty-message {
+            grid-column: 1 / -1;
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            text-align: center;
+            color: #555;
+        }
+
+        @media(max-width: 900px) {
+            .catalog-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .main-container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+        }
+
+        @media(max-width: 600px) {
+            .navbar {
+                padding: 12px;
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            .user-nav {
+                gap: 8px;
+                flex-wrap: wrap;
+            }
+
+            .hero-banner {
+                flex-direction: column;
+            }
+
+            .hero-img,
+            .hero-info {
+                width: 100%;
+            }
+
+            .catalog-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .features {
+                flex-direction: column;
+                gap: 10px;
+            }
         }
     </style>
 </h:head>
@@ -346,40 +352,57 @@
 <h:body>
 
     <header class="navbar">
-        <div class="logo">Autos Lee</div>
+
+        <h:link outcome="/index.xhtml"
+                value="Autos Lee"
+                styleClass="logo"/>
+
         <div class="user-nav">
-            <h:outputText value="Hola, #{loginUI.usuario.nombre}" rendered="#{not empty loginUI.usuario.nombre}" />
-            <h:link outcome="login" value="Regístrate / Iniciar sesión" rendered="#{empty loginUI.usuario.nombre}" />
+
+            <h:outputText
+                    value="Hola, #{loginUI.usuario.nombre}"
+                    rendered="#{not empty loginUI.usuario.nombre}"/>
+
+            <h:link outcome="/login.xhtml"
+                    value="Regístrate / Iniciar sesión"
+                    rendered="#{empty loginUI.usuario.nombre}"/>
+
+            <h:link outcome="/index.xhtml" value="Inicio"/>
+
             <div class="menu-dropdown">
-                <button type="button" class="menu-btn" onclick="toggleMenu(event)" title="Menú">
+
+                <button type="button"
+                        class="menu-btn"
+                        onclick="toggleMenu(event)">
                     <span></span>
                     <span></span>
                     <span></span>
                 </button>
-                <div id="navDropdown" class="dropdown-content">
-                    <div class="dropdown-header">Catálogo</div>
-                    <h:link outcome="/index.xhtml" value="Autos seminuevos" />
-                    <h:link outcome="/index.xhtml" value="Autos usados" />
 
-                    <div class="dropdown-divider"></div>
+                <div id="navDropdown" class="dropdown-content">
+
+                    <div class="dropdown-header">Catálogo</div>
+                    <h:link outcome="/index.xhtml" value="Autos seminuevos"/>
+                    <h:link outcome="/index.xhtml" value="Autos usados"/>
 
                     <div class="dropdown-header">Servicios</div>
-                    <h:link outcome="/credito.xhtml" value="Crédito" />
-                    <h:link outcome="/venderAuto.xhtml" value="Vende tu auto" />
-
-                    <div class="dropdown-divider"></div>
+                    <h:link outcome="/credito.xhtml" value="Crédito"/>
+                    <h:link outcome="/venderAuto.xhtml" value="Vende tu auto"/>
 
                     <div class="dropdown-header">Autos Lee</div>
-                    <h:link outcome="/promociones.xhtml" value="Promociones" />
-                    <h:link outcome="/sucursal.xhtml" value="Sucursal" />
-                    <h:link outcome="/citas_cliente.xhtml" value="Citas" />
-                </div>
+                    <h:link outcome="/promociones.xhtml" value="Promociones"/>
+                    <h:link outcome="/sucursal.xhtml" value="Sucursal"/>
+                    <h:link outcome="/citas_cliente.xhtml" value="Citas"/>
 
+                </div>
             </div>
 
-            <h:form rendered="#{not empty loginUI.usuario.nombre}" style="display: inline;">
-                <h:commandButton value="Cerrar sesión" action="#{loginUI.cerrarSesion}" styleClass="btn-logout" />
+            <h:form rendered="#{not empty loginUI.usuario.nombre}">
+                <h:commandButton value="Cerrar sesión"
+                                 action="#{loginUI.cerrarSesion}"
+                                 styleClass="btn-logout"/>
             </h:form>
+
         </div>
     </header>
 
@@ -388,144 +411,208 @@
         <main class="content-area">
 
             <section class="hero-banner">
-                <img src="resources/images/autobanner.png" alt="Auto Destacado" class="hero-img" />
+
+                <img src="resources/images/autobanner.png"
+                     alt="Autos Lee"
+                     class="hero-img"/>
+
                 <div class="hero-info">
+
                     <h2>Bienvenido</h2>
                     <h2>Venta de autos usados en Mexicali</h2>
+
                     <div class="features">
                         <div>Transacción Segura</div>
                         <div>Documentación Verificada</div>
                         <div>Seguro en el auto</div>
                     </div>
-                    <div class="slogan">El auto que buscas, con el respaldo que mereces</div>
+
+                    <div class="slogan">
+                        El auto que buscas, con el respaldo que mereces
+                    </div>
+
                 </div>
             </section>
 
             <section class="catalog-grid">
 
-                <div class="car-card" data-precio="230000" data-tipo="seminuevo">
-                    <img src="resources/images/nissan.png" alt="Nissan Pathfinder" />
-                    <div class="car-title">Nissan Pathfinder (generación R52, 2013-2016)</div>
-                    <div class="price-label">Precio</div>
-                    <div class="price-value">$180,000 - $280,000 MXN</div>
-                    <div class="rating">Calificación: 3/5</div>
-                    <h:link outcome="detallesAuto" value="Más info..." styleClass="btn-info">
-                        <f:param name="id" value="nissan" />
-                    </h:link>
-                </div>
+                <ui:repeat value="#{AutoBeanUI.listaAutos}"
+                           var="autoItem">
 
+                    <div class="car-card">
 
-                <div class="car-card" data-precio="1280000" data-tipo="seminuevo">
-                    <img src="resources/images/porche.png" alt="Porsche Cayenne" />
-                    <div class="car-title">Porsche Cayenne (2019-2023)</div>
-                    <div class="price-label">Precio</div>
-                    <div class="price-value">$1,100,000 - $1,500,000 MXN</div>
-                    <div class="rating">Calificación: 3/5</div>
-                    <h:link outcome="detallesAuto" value="Más info..." styleClass="btn-info">
-                        <f:param name="id" value="porsche" />
-                    </h:link>
-                </div>
+                        <div class="car-title">
+                            <h:outputText value="#{autoItem.marca}"/>
+                            <h:outputText value=" "/>
+                            <h:outputText value="#{autoItem.modelo}"/>
+                            <h:outputText value=" "/>
+                            <h:outputText value="#{autoItem.version}"/>
+                        </div>
 
-                <div class="car-card" data-precio="240000" data-tipo="usado">
-                    <img src="resources/images/bmw.png" alt="BMW Serie 3" />
-                    <div class="car-title">BMW Serie 3 E30 (1982-1994)</div>
-                    <div class="price-label">Precio</div>
-                    <div class="price-value">$120,000 - $350,000 MXN</div>
-                    <div class="rating">Calificación: 3/5</div>
-                    <h:link outcome="detallesAuto" value="Más info..." styleClass="btn-info">
-                        <f:param name="id" value="bmw" />
-                    </h:link>
-                </div>
+                        <div class="price-label">Año</div>
+
+                        <div>
+                            <h:outputText value="#{autoItem.anio}"/>
+                        </div>
+
+                        <div class="price-label">Precio</div>
+
+                        <div class="price-value">
+                            <h:outputText value="#{autoItem.precioVenta}">
+                                <f:convertNumber type="currency"
+                                                 currencySymbol="$"
+                                                 locale="es_MX"/>
+                            </h:outputText>
+                        </div>
+
+                        <h:link outcome="/detallesAuto.xhtml"
+                                value="Más info..."
+                                styleClass="btn-info">
+
+                            <f:param name="vin"
+                                     value="#{autoItem.vin}"/>
+
+                        </h:link>
+
+                    </div>
+
+                </ui:repeat>
+
+                <h:panelGroup
+                        layout="block"
+                        styleClass="empty-message"
+                        rendered="#{empty AutoBeanUI.listaAutos}">
+
+                    Actualmente no hay vehículos disponibles.
+
+                </h:panelGroup>
 
             </section>
+
         </main>
 
         <aside class="sidebar">
 
-            <div class="sidebar-section">
-                <div class="sidebar-title">Filtros</div>
-                <h:form>
-                    <aside class="sidebar">
-                        <div class="sidebar-section">
-                            <div class="filter-group">
-                                <label>Seleccionar marca</label>
-                                <select id="marca" onchange="filtrar()">
-                                    <option value="">Todas</option>
-                                    <option value="nissan">Nissan</option>
-                                    <option value="porsche">Porsche</option>
-                                    <option value="bmw">BMW</option>
-                                </select>
-                            </div>
+            <div class="sidebar-title">Filtros</div>
 
-                            <div class="filter-group">
-                                <label>Seleccionar modelo</label>
-                                <select id="modelo" onchange="filtrar(modelo)">
-                                    <option value="">Todos</option>
-                                    <option value="pathfinder" data-marca="nissan">Pathfinder</option>
-                                    <option value="cayenne" data-marca="porsche">Cayenne</option>
-                                    <option value="serie 3" data-marca="bmw">Serie 3 E30</option>
-                                </select>
-                            </div>
+            <div class="filter-group">
+                <label>Seleccionar marca</label>
 
-                            <div class="filter-group">
-                                <label>Precio máximo: <span id="precioMax">$1,500,000</span></label>
-                                <input type="range" id="precio" min="0" max="1500000" step="10000" value="1500000" style="width: 100%;" oninput="filtrar()" />
-                            </div>
-
-                            <button type="button" class="btn-reset" onclick="limpiar()">Limpiar</button>
-                        </div>
-                    </aside>
-                </h:form>
+                <select id="marca" onchange="filtrar()">
+                    <option value="">Todas</option>
+                </select>
             </div>
 
+            <div class="filter-group">
+                <label>Seleccionar modelo</label>
+
+                <select id="modelo" onchange="filtrar()">
+                    <option value="">Todos</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label>
+                    Precio máximo:
+                    <span id="precioMax">$1,500,000</span>
+                </label>
+
+                <input type="range"
+                       id="precio"
+                       min="0"
+                       max="1500000"
+                       step="10000"
+                       value="1500000"
+                       oninput="filtrar()"/>
+            </div>
+
+            <button type="button"
+                    class="btn-reset"
+                    onclick="limpiar()">
+                Limpiar
+            </button>
+
         </aside>
+
     </div>
 
     <script>
         function toggleMenu(event) {
             event.stopPropagation();
-            var dropdown = document.getElementById('navDropdown');
-            dropdown.classList.toggle('show');
+
+            document.getElementById('navDropdown')
+                .classList.toggle('show');
         }
 
-        window.onclick = function() {
-            var dropdown = document.getElementById('navDropdown');
-            if (dropdown.classList.contains('show')) {
-                dropdown.classList.remove('show');
-            }
-        };
+        window.addEventListener('click', function() {
+            document.getElementById('navDropdown')
+                .classList.remove('show');
+        });
 
-        function filtrar(origen) {
-            if (origen === "marca") document.getElementById("modelo").value = "";
-            var marca = document.getElementById("marca").value;
-            var modelo = document.getElementById("modelo").value;
-            var maxPrecio = Number(document.getElementById("precio").value);
-            document.querySelectorAll("#modelo option").forEach(function(opt) {
-                opt.hidden = (marca !== "" &amp;&amp; opt.value !== "" &amp;&amp; opt.dataset.marca !== marca);
+        function prepararFiltros() {
+
+            const tarjetas = document.querySelectorAll('.car-card');
+            const marcas = new Set();
+            const modelos = new Set();
+
+            tarjetas.forEach(function(card) {
+                const marca = card.dataset.marca;
+                const modelo = card.dataset.modelo;
+
+                if (marca) marcas.add(marca);
+                if (modelo) modelos.add(modelo);
             });
-            document.getElementById("precioMax").textContent = "$" + maxPrecio.toLocaleString();
 
-            document.querySelectorAll(".car-card").forEach(function(card) {
-                var titulo = card.querySelector(".car-title").textContent.toLowerCase();
-                var precio = Number(card.dataset.precio);
-                var visible = titulo.includes(marca) &amp;&amp; titulo.includes(modelo) &amp;&amp; precio &lt;= maxPrecio;
-                card.style.display = visible ? "flex" : "none";
+            const selectMarca = document.getElementById('marca');
+            const selectModelo = document.getElementById('modelo');
+
+            marcas.forEach(function(marca) {
+                const opcion = document.createElement('option');
+                opcion.value = marca.toLowerCase();
+                opcion.textContent = marca;
+                selectMarca.appendChild(opcion);
+            });
+
+            modelos.forEach(function(modelo) {
+                const opcion = document.createElement('option');
+                opcion.value = modelo.toLowerCase();
+                opcion.textContent = modelo;
+                selectModelo.appendChild(opcion);
+            });
+        }
+
+        function filtrar() {
+
+            const marca = document.getElementById('marca').value;
+            const modelo = document.getElementById('modelo').value;
+            const precio = Number(document.getElementById('precio').value);
+
+            document.getElementById('precioMax').textContent =
+                '$' + precio.toLocaleString('es-MX');
+
+            document.querySelectorAll('.car-card').forEach(function(card) {
+
+                const marcaAuto = (card.dataset.marca || '').toLowerCase();
+                const modeloAuto = (card.dataset.modelo || '').toLowerCase();
+                const precioAuto = Number(card.dataset.precio || 0);
+
+                const visible =
+                    (!marca || marcaAuto === marca) &amp;&amp;
+                    (!modelo || modeloAuto === modelo) &amp;&amp;
+                    precioAuto &lt;= precio;
+
+                card.style.display = visible ? 'flex' : 'none';
             });
         }
 
         function limpiar() {
-            document.getElementById("marca").value = "";
-            document.getElementById("modelo").value = "";
-            document.getElementById("precio").value = 1500000;
+            document.getElementById('marca').value = '';
+            document.getElementById('modelo').value = '';
+            document.getElementById('precio').value = 1500000;
             filtrar();
         }
-        function filtrarTipo(tipo) {
-            document.getElementById("navDropdown").classList.remove("show");
-            document.querySelectorAll(".car-card").forEach(function(card) {
-                var tipos = card.dataset.tipo || "";
-                card.style.display = tipos.includes(tipo) ? "flex" : "none";
-            });
-        }
+
+        window.addEventListener('DOMContentLoaded', prepararFiltros);
     </script>
 
 </h:body>
