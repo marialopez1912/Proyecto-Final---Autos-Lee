@@ -248,7 +248,7 @@
                                          action="#{adminCitasBean.eliminarCancelada(c.id)}"
                                          process="@this"
                                          update=":formMensajes:mensajes :formAgenda"
-                                         rendered="#{c.estado.toUpperCase() eq 'CANCELADA'}"
+                                         rendered="#{c.estado.toUpperCase() eq 'CANCELADA' or c.estado.toUpperCase() eq 'RECHAZADA'}"
                                          styleClass="ui-button-danger ui-button-sm">
                             <p:confirm header="Eliminar cita definitivamente"
                                        message="¿Deseas eliminar permanentemente esta cita cancelada? Esta acción no se puede deshacer."

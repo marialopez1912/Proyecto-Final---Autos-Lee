@@ -473,9 +473,11 @@ public class CitaDAO {
                         "No tienes permiso para eliminar esta cita.");
             }
 
-            if (!"CANCELADA".equalsIgnoreCase(cita.getEstado())) {
+            if (!"CANCELADA".equals(cita.getEstado())
+                    && !"RECHAZADA".equals(cita.getEstado())) {
+
                 throw new IllegalStateException(
-                        "Solo puedes eliminar citas canceladas.");
+                        "Solo puedes eliminar citas canceladas o rechazadas.");
             }
 
             em.remove(cita);

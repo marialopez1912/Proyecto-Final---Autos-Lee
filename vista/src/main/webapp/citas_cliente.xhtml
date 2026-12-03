@@ -1,12 +1,222 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<ui:composition xmlns="http://www.w3.org/1999/xhtml"
-                xmlns:ui="jakarta.faces.facelets"
-                xmlns:h="jakarta.faces.html"
-                xmlns:f="jakarta.faces.core"
-                xmlns:p="http://primefaces.org/ui"
-                template="/plantilla.xhtml">
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui"
+      lang="es">
 
-    <ui:define name="contenido">
+<h:head>
+    <title>Autos Lee - Solicitar cita</title>
+    <style>
+        body {
+            margin: 0;
+            background-color: #e9e9e9;
+            color: #222222;
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar, .navbar * {
+            box-sizing: border-box;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #ffffff;
+            padding: 15px 30px;
+            border-bottom: 1px solid #d5d5d5;
+            position: relative;
+        }
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            font-family: serif;
+            text-decoration: none;
+            color: #222222;
+        }
+
+        .user-nav {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        .nav-link {
+            text-decoration: none;
+            color: #333333;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        .nav-link:hover {
+            text-decoration: underline;
+            color: #4ca608;
+        }
+        .btn-logout {
+            background-color: #d9534f;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+        }
+        .btn-logout:hover {
+            background-color: #c9302c;
+        }
+
+        .menu-dropdown {
+            position: relative;
+            display: inline-block;
+        }
+        .menu-btn {
+            background: transparent;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            padding: 7px 9px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            justify-content: center;
+            align-items: center;
+        }
+        .menu-btn:hover {
+            background-color: #f0f0f0;
+        }
+        .menu-btn span {
+            display: block;
+            width: 20px;
+            height: 2px;
+            background-color: #333;
+            border-radius: 2px;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 100%;
+            margin-top: 8px;
+            background-color: #ffffff;
+            min-width: 220px;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+            border: 1px solid #d3d1c2;
+            border-radius: 6px;
+            z-index: 1000;
+            overflow: hidden;
+        }
+        .dropdown-content.show {
+            display: block;
+        }
+        .dropdown-content a,
+        .dropdown-content span {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 11px 16px;
+            text-decoration: none;
+            color: #333333;
+            font-size: 14px;
+            border-bottom: 1px solid #ecead9;
+        }
+        .dropdown-content a:last-child,
+        .dropdown-content span:last-child {
+            border-bottom: none;
+        }
+        .dropdown-content a:hover,
+        .dropdown-content span:hover {
+            background-color: #f5f4ea;
+            color: #2e6b05;
+            font-weight: bold;
+        }
+        .dropdown-header {
+            padding: 8px 16px 4px;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #2e6b05;
+            background: linear-gradient(180deg, #f9f8f2 0%, #ecead9 100%);
+        }
+        .dropdown-divider {
+            height: 1px;
+            background-color: #d3d1c2;
+            margin: 4px 0;
+        }
+
+        .contenido-citas {
+            margin: 30px auto;
+            padding: 0 20px 30px;
+            max-width: 1300px;
+        }
+
+        @media (max-width: 640px) {
+            .navbar {
+                flex-wrap: wrap;
+                gap: 12px;
+                padding: 15px;
+            }
+            .user-nav {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</h:head>
+
+<h:body>
+
+    <header class="navbar">
+        <div class="nav-left">
+            <h:link outcome="/index.xhtml" value="Autos Lee" styleClass="logo" />
+        </div>
+        <div class="user-nav">
+            <h:outputText value="Hola, #{loginUI.usuario.nombre}" rendered="#{not empty loginUI.usuario.nombre}" />
+            <h:link outcome="/login.xhtml" value="Regístrate / Iniciar sesión" rendered="#{empty loginUI.usuario.nombre}" styleClass="nav-link" />
+            <h:link outcome="/index.xhtml" value="Inicio" styleClass="nav-link" />
+
+            <div class="menu-dropdown">
+                <button type="button" class="menu-btn" onclick="toggleMenu(event)" title="Menú">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <div id="navDropdown" class="dropdown-content">
+                    <div class="dropdown-header">Catálogo</div>
+                    <h:link outcome="/index.xhtml" value="Autos seminuevos" />
+                    <h:link outcome="/index.xhtml" value="Autos usados" />
+
+                    <div class="dropdown-divider"></div>
+
+                    <div class="dropdown-header">Servicios</div>
+                    <h:link outcome="/credito.xhtml" value="Crédito" />
+                    <h:link outcome="/venderAuto.xhtml" value="Vende tu auto" />
+
+
+                    <div class="dropdown-divider"></div>
+
+                    <div class="dropdown-header">Autos Lee</div>
+                    <h:link outcome="/promociones.xhtml" value="Promociones" />
+                    <h:link outcome="/sucursal.xhtml" value="Sucursal" />
+                    <h:link outcome="/citas_cliente.xhtml" value="Citas" />
+                </div>
+
+            </div>
+
+            <h:form rendered="#{not empty loginUI.usuario.nombre}" style="display: inline;">
+                <h:commandButton value="Cerrar sesión" action="#{loginUI.cerrarSesion}" styleClass="btn-logout" />
+            </h:form>
+        </div>
+    </header>
+
+    <main class="contenido-citas">
         <h1>Agenda una cita para conocer tu auto</h1>
         <p>Elige el vehículo que quieres ver, llena tus datos y coordina la visita con el administrador.</p>
         <h:form id="formMensajesCliente">
@@ -176,5 +386,22 @@
                 </p:confirmDialog>
             </p:panel>
         </h:form>
-    </ui:define>
-</ui:composition>
+    </main>
+
+    <script>
+        function toggleMenu(event) {
+            event.stopPropagation();
+            var dropdown = document.getElementById('navDropdown');
+            dropdown.classList.toggle('show');
+        }
+
+        window.addEventListener('click', function() {
+            var dropdown = document.getElementById('navDropdown');
+            if (dropdown) {
+                dropdown.classList.remove('show');
+            }
+        });
+    </script>
+
+</h:body>
+</html>
