@@ -6,502 +6,371 @@
                 xmlns:p="http://primefaces.org/ui"
                 template="/panel.xhtml">
 
-
     <ui:define name="contenidoAdmin">
-
 
         <h1>Gestión de citas</h1>
         <p>Revisa solicitudes, asigna citas y consulta los datos de tus clientes.</p>
 
-
-        <h:form id="formCitas">
-
-
-            <p:messages id="messages"
+        <h:form id="formMensajes">
+            <p:messages id="mensajes"
                         showDetail="true"
                         closable="true"/>
+        </h:form>
 
+        <p:panel header="Asignar cita a un cliente">
+            <p>El cliente podrá consultar la propuesta y aceptarla o rechazarla.</p>
 
-            <p:panel header="Asignar cita a un cliente">
-
-
-                <p>Solo el administrador puede asignar citas. El cliente podrá aceptarla o rechazarla.</p>
-
-
-                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:25px;">
-
-
-                    <p:panelGrid columns="2"
-                                 layout="grid"
-                                 styleClass="ui-fluid">
-
-
-                        <p:outputLabel value="Cliente:"/>
-                        <p:selectOneMenu>
-                            <f:selectItem itemLabel="Selecciona un cliente"
-                                          itemValue=""/>
-                            <f:selectItem itemLabel="María Fernández López"
-                                          itemValue="1"/>
-                            <f:selectItem itemLabel="Jorge Ramírez Soto"
-                                          itemValue="2"/>
-                            <f:selectItem itemLabel="Ana Torres Beltrán"
-                                          itemValue="3"/>
-                        </p:selectOneMenu>
-
-
-                        <p:outputLabel value="Automóvil:"/>
-                        <p:selectOneMenu>
-                            <f:selectItem itemLabel="Selecciona un automóvil"
-                                          itemValue=""/>
-                            <f:selectItem itemLabel="Toyota Corolla 2022"
-                                          itemValue="1"/>
-                            <f:selectItem itemLabel="Nissan Versa 2021"
-                                          itemValue="2"/>
-                            <f:selectItem itemLabel="Honda CR-V 2020"
-                                          itemValue="3"/>
-                        </p:selectOneMenu>
-
-
-                        <p:outputLabel value="Fecha:"/>
-                        <p:datePicker pattern="dd/MM/yyyy"
-                                      placeholder="Selecciona una fecha"/>
-
-
-                        <p:outputLabel value="Horario:"/>
-                        <p:selectOneMenu>
-                            <f:selectItem itemLabel="09:00" itemValue="09:00"/>
-                            <f:selectItem itemLabel="10:00" itemValue="10:00"/>
-                            <f:selectItem itemLabel="11:00" itemValue="11:00"/>
-                            <f:selectItem itemLabel="12:00" itemValue="12:00"/>
-                            <f:selectItem itemLabel="16:00" itemValue="16:00"/>
-                            <f:selectItem itemLabel="17:00" itemValue="17:00"/>
-                        </p:selectOneMenu>
-
-
-                        <p:outputLabel value="Nota para el cliente:"/>
-                        <p:inputTextarea rows="2"
-                                         placeholder="Ej. Trae una identificación oficial"/>
-
-
-                    </p:panelGrid>
-
-
-                    <div>
-
-
-                        <h3>Horarios disponibles</h3>
-                        <p>Martes 10 de noviembre</p>
-
-
-                        <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:10px;">
-
-
-                            <p:tag value="09:00 - Libre"
-                                   severity="success"/>
-
-
-                            <p:tag value="10:00 - Libre"
-                                   severity="success"/>
-
-
-                            <p:tag value="11:00 - Ocupado"
-                                   severity="secondary"/>
-
-
-                            <p:tag value="12:00 - Libre"
-                                   severity="success"/>
-
-
-                            <p:tag value="16:00 - Ocupado"
-                                   severity="secondary"/>
-
-
-                            <p:tag value="17:00 - Libre"
-                                   severity="success"/>
-
-
-                        </div>
-
-
-                        <p style="margin-top:20px;">
-                            Verde: horario libre. Gris: horario ocupado.
-                            No puede haber dos citas en el mismo día y horario.
-                        </p>
-
-
-                        <h:panelGroup layout="block"
-                                      style="margin-top:20px;">
-
-
-                            <h:outputText value="El cliente podrá consultar los datos del vehículo y del administrador."/>
-
-
-                        </h:panelGroup>
-                    </div>
-
-
-                </div>
-
-
-                <div style="text-align:center; margin-top:20px;">
-
-
-                    <p:commandButton value="Asignar cita"
-                                     icon="pi pi-calendar-plus"
-                                     type="button"/>
-
-
-                    <p:commandButton value="Limpiar"
-                                     icon="pi pi-times"
-                                     type="reset"
-                                     styleClass="ui-button-secondary"/>
-
-
-                </div>
-
-
-            </p:panel>
-
-
-            <br/>
-
-
-            <p:panel header="Solicitudes de clientes">
-
-
-                <p>Citas solicitadas por los clientes que esperan confirmación.</p>
-
-
-                <p:dataTable value="#{null}"
-                             var="solicitud"
-                             rendered="false"/>
-
-
-                <table style="width:100%; border-collapse:collapse;">
-
-
-                    <thead>
-                    <tr>
-                        <th>Cliente</th>
-                        <th>Automóvil</th>
-                        <th>Fecha propuesta</th>
-                        <th>Contacto</th>
-                        <th>Estado</th>
-                        <th>Acciones</th>
-                    </tr>
-                    </thead>
-
-
-                    <tbody>
-
-
-                    <tr>
-                        <td>María Fernández</td>
-                        <td>Toyota Corolla 2022</td>
-                        <td>12 nov, 10:00</td>
-                        <td>WhatsApp</td>
-                        <td><p:tag value="Pendiente" severity="warn"/></td>
-                        <td>
-                            <p:commandButton icon="pi pi-check"
-                                             title="Confirmar"
-                                             type="button"
-                                             styleClass="ui-button-sm"/>
-
-
-                            <p:commandButton icon="pi pi-calendar"
-                                             title="Reprogramar"
-                                             type="button"
-                                             styleClass="ui-button-secondary ui-button-sm"/>
-                        </td>
-                    </tr>
-
-
-                    <tr>
-                        <td>Jorge Ramírez</td>
-                        <td>Nissan Versa 2021</td>
-                        <td>13 nov, 16:00</td>
-                        <td>Llamada</td>
-                        <td><p:tag value="Pendiente" severity="warn"/></td>
-                        <td>
-                            <p:commandButton icon="pi pi-check"
-                                             title="Confirmar"
-                                             type="button"
-                                             styleClass="ui-button-sm"/>
-
-
-                            <p:commandButton icon="pi pi-calendar"
-                                             title="Reprogramar"
-                                             type="button"
-                                             styleClass="ui-button-secondary ui-button-sm"/>
-                        </td>
-                    </tr>
-
-
-                    </tbody>
-
-
-                </table>
-
-
-            </p:panel>
-
-
-            <br/>
-
-
-            <p:panel header="Agenda de citas">
-
-
-                <p>Todas las citas registradas, ordenadas por fecha.</p>
-
-
-                <table style="width:100%; border-collapse:collapse;">
-
-
-                    <thead>
-                    <tr>
-                        <th>Fecha</th>
-                        <th>Hora</th>
-                        <th>Cliente</th>
-                        <th>Automóvil</th>
-                        <th>Origen</th>
-                        <th>Estado</th>
-                        <th>Acciones</th>
-                    </tr>
-                    </thead>
-
-
-                    <tbody>
-
-
-                    <tr>
-                        <td>10 nov</td>
-                        <td>11:00</td>
-                        <td>Ana Torres</td>
-                        <td>Honda CR-V 2020</td>
-                        <td>Asignada</td>
-                        <td><p:tag value="Esperando respuesta" severity="warn"/></td>
-                        <td>
-                            <p:commandButton icon="pi pi-pencil"
-                                             title="Modificar"
-                                             type="button"
-                                             styleClass="ui-button-secondary ui-button-sm"/>
-
-
-                            <p:commandButton icon="pi pi-trash"
-                                             title="Cancelar"
-                                             type="button"
-                                             styleClass="ui-button-danger ui-button-sm"/>
-                        </td>
-                    </tr>
-
-
-                    <tr>
-                        <td>12 nov</td>
-                        <td>10:00</td>
-                        <td>María Fernández</td>
-                        <td>Toyota Corolla 2022</td>
-                        <td>Solicitada</td>
-                        <td><p:tag value="Confirmada" severity="success"/></td>
-                        <td>
-                            <p:commandButton icon="pi pi-pencil"
-                                             title="Modificar"
-                                             type="button"
-                                             styleClass="ui-button-secondary ui-button-sm"/>
-
-
-                            <p:commandButton icon="pi pi-trash"
-                                             title="Cancelar"
-                                             type="button"
-                                             styleClass="ui-button-danger ui-button-sm"/>
-                        </td>
-                    </tr>
-
-
-                    <tr>
-                        <td>9 nov</td>
-                        <td>17:00</td>
-                        <td>Luis Herrera</td>
-                        <td>Nissan Versa 2021</td>
-                        <td>Asignada</td>
-                        <td><p:tag value="Rechazada" severity="danger"/></td>
-                        <td>
-                            <p:commandButton icon="pi pi-refresh"
-                                             title="Reasignar"
-                                             type="button"
-                                             styleClass="ui-button-sm"/>
-                        </td>
-                    </tr>
-
-
-                    </tbody>
-
-
-                </table>
-
-
-            </p:panel>
-
-
-            <br/>
-
-
-            <p:panel header="Clientes registrados">
-
-
-                <p>Consulta los datos de los clientes registrados para coordinar sus citas.</p>
-
-
-                <div style="display:flex; gap:10px; margin-bottom:20px;">
-
-
-                    <p:inputText placeholder="Buscar por nombre, correo o teléfono"
-                                 style="width:300px;"/>
-
-
-                    <p:commandButton value="Buscar"
-                                     icon="pi pi-search"
-                                     type="button"/>
-
-
-                </div>
-
-
-                <table style="width:100%; border-collapse:collapse;">
-
-
-                    <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>Nombre</th>
-                        <th>Apellido paterno</th>
-                        <th>Correo</th>
-                        <th>Teléfono</th>
-                        <th>Citas</th>
-                        <th>Acciones</th>
-                    </tr>
-                    </thead>
-
-
-                    <tbody>
-
-
-                    <tr>
-                        <td>1</td>
-                        <td>María</td>
-                        <td>Fernández</td>
-                        <td>maria@correo.com</td>
-                        <td>686 111 2233</td>
-                        <td>2</td>
-                        <td>
-                            <p:commandButton value="Ver perfil"
-                                             icon="pi pi-user"
-                                             type="button"
-                                             styleClass="ui-button-secondary ui-button-sm"/>
-                        </td>
-                    </tr>
-
-
-                    <tr>
-                        <td>2</td>
-                        <td>Jorge</td>
-                        <td>Ramírez</td>
-                        <td>jorge@correo.com</td>
-                        <td>686 444 5566</td>
-                        <td>1</td>
-                        <td>
-                            <p:commandButton value="Ver perfil"
-                                             icon="pi pi-user"
-                                             type="button"
-                                             styleClass="ui-button-secondary ui-button-sm"/>
-                        </td>
-                    </tr>
-
-
-                    <tr>
-                        <td>3</td>
-                        <td>Ana</td>
-                        <td>Torres</td>
-                        <td>ana@correo.com</td>
-                        <td>686 777 8899</td>
-                        <td>1</td>
-                        <td>
-                            <p:commandButton value="Ver perfil"
-                                             icon="pi pi-user"
-                                             type="button"
-                                             styleClass="ui-button-secondary ui-button-sm"/>
-                        </td>
-                    </tr>
-
-
-                    </tbody>
-
-
-                </table>
-
-
-            </p:panel>
-
-
-            <br/>
-
-
-            <p:panel header="Perfil del cliente">
-
-
-                <h3>María Fernández López</h3>
-
-
+            <h:form id="formAsignar">
                 <p:panelGrid columns="2"
                              layout="grid"
                              styleClass="ui-fluid">
 
+                    <p:outputLabel for="cliente" value="Cliente:"/>
+                    <p:selectOneMenu id="cliente"
+                                     value="#{adminCitasBean.clienteId}"
+                                     required="true"
+                                     requiredMessage="Selecciona un cliente.">
+                        <f:selectItem itemLabel="Selecciona un cliente"
+                                      itemValue="#{null}"
+                                      noSelectionOption="true"/>
+                        <f:selectItems value="#{adminCitasBean.clientes}"
+                                       var="u"
+                                       itemValue="#{u.id}"
+                                       itemLabel="#{u.nombre} #{u.apellidoPaterno} #{u.apellidoMaterno}"/>
+                    </p:selectOneMenu>
 
-                    <h:outputText value="Correo electrónico:"/>
-                    <h:outputText value="maria@correo.com"/>
+                    <p:outputLabel for="auto" value="Automóvil:"/>
+                    <p:selectOneMenu id="auto"
+                                     value="#{adminCitasBean.autoId}"
+                                     required="true"
+                                     requiredMessage="Selecciona un automóvil.">
+                        <f:selectItem itemLabel="Selecciona un automóvil"
+                                      itemValue="#{null}"
+                                      noSelectionOption="true"/>
+                        <f:selectItems value="#{adminCitasBean.autos}"
+                                       var="a"
+                                       itemValue="#{a.id.idAutoSistema}"
+                                       itemLabel="#{a.marca} #{a.modelo} #{a.version} - #{a.anio}"/>
+                    </p:selectOneMenu>
 
+                    <p:outputLabel for="fecha" value="Fecha:"/>
+                    <p:datePicker id="fecha"
+                                  value="#{adminCitasBean.fecha}"
+                                  pattern="dd/MM/yyyy"
+                                  mindate="#{adminCitasBean.hoy}"
+                                  showIcon="true"
+                                  required="true"
+                                  requiredMessage="Ingresa la fecha."/>
 
-                    <h:outputText value="Teléfono:"/>
-                    <h:outputText value="686 111 2233"/>
+                    <p:outputLabel for="hora" value="Horario:"/>
+                    <p:selectOneMenu id="hora"
+                                     value="#{adminCitasBean.hora}"
+                                     editable="true"
+                                     required="true"
+                                     requiredMessage="Selecciona o escribe un horario.">
 
+                        <f:selectItem itemLabel="Selecciona un horario"
+                                      itemValue="#{null}"
+                                      noSelectionOption="true"/>
 
-                    <h:outputText value="Contacto preferido:"/>
-                    <h:outputText value="WhatsApp"/>
+                        <f:selectItem itemLabel="09:00" itemValue="09:00"/>
+                        <f:selectItem itemLabel="10:00" itemValue="10:00"/>
+                        <f:selectItem itemLabel="11:00" itemValue="11:00"/>
+                        <f:selectItem itemLabel="12:00" itemValue="12:00"/>
+                        <f:selectItem itemLabel="13:00" itemValue="13:00"/>
+                        <f:selectItem itemLabel="14:00" itemValue="14:00"/>
+                        <f:selectItem itemLabel="15:00" itemValue="15:00"/>
+                        <f:selectItem itemLabel="16:00" itemValue="16:00"/>
+                        <f:selectItem itemLabel="17:00" itemValue="17:00"/>
 
+                    </p:selectOneMenu>
 
-                    <h:outputText value="Fecha de registro:"/>
-                    <h:outputText value="3 de octubre de 2026"/>
-
-
-                    <h:outputText value="Automóvil de interés:"/>
-                    <h:outputText value="Toyota Corolla 2022"/>
-
-
-                    <h:outputText value="Historial de citas:"/>
-                    <h:outputText value="1 confirmada, 1 pendiente"/>
-
-
+                    <p:outputLabel for="comentario" value="Nota para el cliente:"/>
+                    <p:inputTextarea id="comentario"
+                                     value="#{adminCitasBean.comentario}"
+                                     rows="2"
+                                     maxlength="500"
+                                     autoResize="true"
+                                     placeholder="Agrega una indicación para el cliente"/>
                 </p:panelGrid>
 
-
                 <div style="text-align:center; margin-top:20px;">
-
-
-                    <p:commandButton value="Asignar cita a este cliente"
+                    <p:commandButton value="Asignar cita"
                                      icon="pi pi-calendar-plus"
-                                     type="button"/>
+                                     action="#{adminCitasBean.registrarCita}"
+                                     process="@form"
+                                     update=":formMensajes:mensajes :formAsignar :formSolicitudes :formAgenda"/>
 
-
+                    <p:commandButton value="Limpiar"
+                                     icon="pi pi-times"
+                                     action="#{adminCitasBean.limpiarFormulario}"
+                                     process="@this"
+                                     update="@form"
+                                     styleClass="ui-button-secondary">
+                        <p:resetInput target="@form"/>
+                    </p:commandButton>
                 </div>
+            </h:form>
+        </p:panel>
 
+        <br/>
 
-            </p:panel>
+        <p:panel header="Solicitudes de clientes">
+            <p>Citas solicitadas por los clientes que esperan confirmación.</p>
 
+            <h:form id="formSolicitudes">
+                <p:dataTable value="#{adminCitasBean.solicitudes}"
+                             var="c"
+                             emptyMessage="No hay solicitudes pendientes.">
 
+                    <p:column headerText="Folio">
+                        <h:outputText value="#{c.id}"/>
+                    </p:column>
+
+                    <p:column headerText="Cliente">
+                        <h:outputText value="#{c.usuarioIdUsuario.nombre} #{c.usuarioIdUsuario.apellidoPaterno} #{c.usuarioIdUsuario.apellidoMaterno}"/>
+                    </p:column>
+
+                    <p:column headerText="Automóvil">
+                        <h:outputText value="#{c.auto.marca} #{c.auto.modelo} #{c.auto.version} - #{c.auto.anio}"/>
+                    </p:column>
+
+                    <p:column headerText="Fecha propuesta">
+                        <h:outputText value="#{c.fecha}"/>
+                    </p:column>
+
+                    <p:column headerText="Hora">
+                        <h:outputText value="#{c.hora}"/>
+                    </p:column>
+
+                    <p:column headerText="Comentario">
+                        <h:outputText value="#{c.comentario}"/>
+                    </p:column>
+
+                    <p:column headerText="Estado">
+                        <p:tag value="#{c.estado}" severity="warning"/>
+                    </p:column>
+
+                    <p:column headerText="Acciones">
+                        <p:commandButton icon="pi pi-check"
+                                         title="Confirmar"
+                                         action="#{adminCitasBean.confirmar(c.id)}"
+                                         process="@this"
+                                         update=":formMensajes:mensajes :formSolicitudes :formAgenda"
+                                         styleClass="ui-button-sm"/>
+
+                        <p:commandButton icon="pi pi-calendar"
+                                         title="Reprogramar"
+                                         action="#{adminCitasBean.prepararReprogramacion(c.id)}"
+                                         process="@this"
+                                         update=":formReprogramar :formMensajes:mensajes"
+                                         oncomplete="if (!args.validationFailed) PF('dlgReprogramar').show()"
+                                         styleClass="ui-button-secondary ui-button-sm"/>
+
+                        <p:commandButton icon="pi pi-trash"
+                                         title="Cancelar"
+                                         action="#{adminCitasBean.cancelar(c.id)}"
+                                         process="@this"
+                                         update=":formMensajes:mensajes :formSolicitudes :formAgenda"
+                                         styleClass="ui-button-danger ui-button-sm">
+                            <p:confirm header="Confirmar cancelación"
+                                       message="¿Deseas cancelar esta cita?"
+                                       icon="pi pi-exclamation-triangle"/>
+                        </p:commandButton>
+                    </p:column>
+
+                </p:dataTable>
+            </h:form>
+        </p:panel>
+
+        <br/>
+
+        <p:panel header="Agenda de citas">
+            <p>Todas las citas registradas para este administrador.</p>
+
+            <h:form id="formAgenda">
+                <p:dataTable value="#{adminCitasBean.agenda}"
+                             var="c"
+                             emptyMessage="No hay citas registradas.">
+
+                    <p:column headerText="Folio">
+                        <h:outputText value="#{c.id}"/>
+                    </p:column>
+
+                    <p:column headerText="Fecha">
+                        <h:outputText value="#{c.fecha}"/>
+                    </p:column>
+
+                    <p:column headerText="Hora">
+                        <h:outputText value="#{c.hora}"/>
+                    </p:column>
+
+                    <p:column headerText="Cliente">
+                        <h:outputText value="#{c.usuarioIdUsuario.nombre} #{c.usuarioIdUsuario.apellidoPaterno}"/>
+                    </p:column>
+
+                    <p:column headerText="Automóvil">
+                        <h:outputText value="#{c.auto.marca} #{c.auto.modelo} #{c.auto.version}"/>
+                    </p:column>
+
+                    <p:column headerText="Estado">
+                        <h:outputText value="#{c.estado}"/>
+                    </p:column>
+
+                    <p:column headerText="Comentario">
+                        <h:outputText value="#{c.comentario}"/>
+                    </p:column>
+
+                    <p:column headerText="Acciones">
+                        <p:commandButton icon="pi pi-pencil"
+                                         title="Reprogramar"
+                                         action="#{adminCitasBean.prepararReprogramacion(c.id)}"
+                                         process="@this"
+                                         update=":formReprogramar :formMensajes:mensajes"
+                                         oncomplete="if (!args.validationFailed) PF('dlgReprogramar').show()"
+                                         rendered="#{c.estado.toUpperCase() eq 'PENDIENTE' or c.estado.toUpperCase() eq 'CONFIRMADA' or c.estado.toUpperCase() eq 'ESPERANDO_RESPUESTA'}"
+                                         styleClass="ui-button-secondary ui-button-sm"/>
+
+                        <p:commandButton icon="pi pi-trash"
+                                         title="Cancelar"
+                                         action="#{adminCitasBean.cancelar(c.id)}"
+                                         process="@this"
+                                         update=":formMensajes:mensajes :formSolicitudes :formAgenda"
+                                         rendered="#{c.estado.toUpperCase() eq 'PENDIENTE' or c.estado.toUpperCase() eq 'CONFIRMADA' or c.estado.toUpperCase() eq 'ESPERANDO_RESPUESTA'}"
+                                         styleClass="ui-button-danger ui-button-sm">
+                            <p:confirm header="Confirmar cancelación"
+                                       message="¿Deseas cancelar esta cita?"
+                                       icon="pi pi-exclamation-triangle"/>
+                        </p:commandButton>
+
+                        <p:commandButton icon="pi pi-calendar-times"
+                                         title="Eliminar cita cancelada"
+                                         action="#{adminCitasBean.eliminarCancelada(c.id)}"
+                                         process="@this"
+                                         update=":formMensajes:mensajes :formAgenda"
+                                         rendered="#{c.estado.toUpperCase() eq 'CANCELADA'}"
+                                         styleClass="ui-button-danger ui-button-sm">
+                            <p:confirm header="Eliminar cita definitivamente"
+                                       message="¿Deseas eliminar permanentemente esta cita cancelada? Esta acción no se puede deshacer."
+                                       icon="pi pi-exclamation-triangle"/>
+                        </p:commandButton>
+                    </p:column>
+
+                </p:dataTable>
+            </h:form>
+        </p:panel>
+
+        <br/>
+
+        <p:panel header="Clientes registrados">
+            <p>Consulta los datos básicos de los clientes registrados.</p>
+
+            <h:form id="formClientes">
+                <p:dataTable value="#{adminCitasBean.clientes}"
+                             var="u"
+                             emptyMessage="No hay clientes registrados.">
+
+                    <p:column headerText="ID">
+                        <h:outputText value="#{u.id}"/>
+                    </p:column>
+
+                    <p:column headerText="Nombre">
+                        <h:outputText value="#{u.nombre}"/>
+                    </p:column>
+
+                    <p:column headerText="Apellido paterno">
+                        <h:outputText value="#{u.apellidoPaterno}"/>
+                    </p:column>
+
+                    <p:column headerText="Apellido materno">
+                        <h:outputText value="#{u.apellidoMaterno}"/>
+                    </p:column>
+
+                    <p:column headerText="Correo electrónico">
+                        <h:outputText value="#{u.correoElectronico}"/>
+                    </p:column>
+
+                </p:dataTable>
+            </h:form>
+        </p:panel>
+
+        <p:dialog id="dialogReprogramar"
+                  widgetVar="dlgReprogramar"
+                  header="Reprogramar cita"
+                  modal="true"
+                  closable="true"
+                  resizable="false">
+
+            <h:form id="formReprogramar">
+                <p:panelGrid columns="2" layout="grid" styleClass="ui-fluid">
+                    <p:outputLabel for="nuevaFecha" value="Nueva fecha:"/>
+                    <p:datePicker id="nuevaFecha"
+                                  value="#{adminCitasBean.nuevaFecha}"
+                                  pattern="dd/MM/yyyy"
+                                  mindate="#{adminCitasBean.hoy}"
+                                  showIcon="true"
+                                  required="true"
+                                  requiredMessage="Ingresa la nueva fecha."/>
+
+                    <p:outputLabel for="nuevaHora" value="Nuevo horario:"/>
+                    <p:selectOneMenu id="nuevaHora"
+                                     value="#{adminCitasBean.nuevaHora}"
+                                     editable="true"
+                                     required="true"
+                                     requiredMessage="Selecciona o escribe un horario.">
+
+                        <f:selectItem itemLabel="Selecciona un horario"
+                                      itemValue="#{null}"
+                                      noSelectionOption="true"/>
+
+                        <f:selectItem itemLabel="09:00" itemValue="09:00"/>
+                        <f:selectItem itemLabel="10:00" itemValue="10:00"/>
+                        <f:selectItem itemLabel="11:00" itemValue="11:00"/>
+                        <f:selectItem itemLabel="12:00" itemValue="12:00"/>
+                        <f:selectItem itemLabel="13:00" itemValue="13:00"/>
+                        <f:selectItem itemLabel="14:00" itemValue="14:00"/>
+                        <f:selectItem itemLabel="15:00" itemValue="15:00"/>
+                        <f:selectItem itemLabel="16:00" itemValue="16:00"/>
+                        <f:selectItem itemLabel="17:00" itemValue="17:00"/>
+
+                    </p:selectOneMenu>
+
+                    <p:outputLabel for="comentarioReprogramacion" value="Comentario:"/>
+                    <p:inputTextarea id="comentarioReprogramacion"
+                                     value="#{adminCitasBean.comentarioReprogramacion}"
+                                     rows="3"
+                                     maxlength="500"/>
+                </p:panelGrid>
+
+                <div style="text-align:center; margin-top:15px;">
+                    <p:commandButton value="Guardar cambios"
+                                     icon="pi pi-save"
+                                     action="#{adminCitasBean.guardarReprogramacion}"
+                                     process="@form"
+                                     update=":formMensajes:mensajes :formSolicitudes :formAgenda"
+                                     oncomplete="if (!args.validationFailed) PF('dlgReprogramar').hide()"/>
+
+                    <p:commandButton value="Cerrar"
+                                     type="button"
+                                     icon="pi pi-times"
+                                     styleClass="ui-button-secondary"
+                                     onclick="PF('dlgReprogramar').hide()"/>
+                </div>
+            </h:form>
+        </p:dialog>
+
+        <h:form id="formConfirmacion">
+            <p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
+                <p:commandButton value="Sí"
+                                 type="button"
+                                 styleClass="ui-confirmdialog-yes"
+                                 icon="pi pi-check"/>
+                <p:commandButton value="No"
+                                 type="button"
+                                 styleClass="ui-confirmdialog-no ui-button-secondary"
+                                 icon="pi pi-times"/>
+            </p:confirmDialog>
         </h:form>
 
-
     </ui:define>
-
-
 </ui:composition>

@@ -7,7 +7,6 @@
 <persistence-unit name="persistencePU">
     <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
 
-    <!-- Declaración manual de entidades -->
     <class>mx.desarrollo.entity.Administrador</class>
     <class>mx.desarrollo.entity.Usuario</class>
     <class>mx.desarrollo.entity.Auto</class>
@@ -16,6 +15,7 @@
     <class>mx.desarrollo.entity.Gasto</class>
     <class>mx.desarrollo.entity.Compra</class>
     <class>mx.desarrollo.entity.AutoImagen</class>
+    <class>mx.desarrollo.entity.Cita</class>
 
     <properties>
       <property name="hibernate.connection.driver_class"

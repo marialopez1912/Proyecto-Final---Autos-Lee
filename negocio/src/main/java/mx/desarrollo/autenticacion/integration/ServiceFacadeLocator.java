@@ -4,12 +4,14 @@ package mx.desarrollo.autenticacion.integration;
 import mx.desarrollo.autenticacion.facade.FacadeAdministrador;
 import mx.desarrollo.autenticacion.facade.FacadeAuto;
 import mx.desarrollo.autenticacion.facade.FacadeUsuario;
+import mx.desarrollo.autenticacion.facade.FacadeCita;
 
 public class ServiceFacadeLocator {
 
     private static FacadeAdministrador facadeAdministrador;
     private static FacadeUsuario facadeUsuario;
     private static FacadeAuto facadeAuto;
+    private static FacadeCita facadeCita;
 
     public static FacadeAdministrador getInstancefacadeAdministrador() {
         if (facadeAdministrador == null) {
@@ -36,5 +38,12 @@ public class ServiceFacadeLocator {
         } else {
             return facadeAuto;
         }
+    }
+
+    public static FacadeCita getInstanceFacadeCita() {
+        if (facadeCita == null) {
+            facadeCita = new FacadeCita();
+        }
+        return facadeCita;
     }
 }

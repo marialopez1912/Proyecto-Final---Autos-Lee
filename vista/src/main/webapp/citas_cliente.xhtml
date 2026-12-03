@@ -1,392 +1,180 @@
-<?xml version="1.0" encoding="UTF-8" ?>
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:h="jakarta.faces.html"
-      xmlns:f="jakarta.faces.core"
-      xmlns:ui="jakarta.faces.facelets"
-      lang="es">
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:p="http://primefaces.org/ui"
+                template="/plantilla.xhtml">
 
-<head>
-    <meta charset="UTF-8"/>
-    <title>Solicitar cita - Autos Lee</title>
-
-    <style>
-        body {
-            margin: 0;
-            padding: 0;
-            background-color: #eeeeee;
-            font-family: Arial, sans-serif;
-            color: #333333;
-        }
-
-        .barra {
-            background-color: white;
-            padding: 15px 25px;
-            border-bottom: 2px solid #bdbdbd;
-        }
-
-        .logo {
-            font-family: Georgia;
-            font-size: 25px;
-            color: #222222;
-        }
-
-        .barra a {
-            color: #222222;
-            text-decoration: none;
-            margin-left: 20px;
-            font-size: 14px;
-        }
-
-        .contenido {
-            margin: 35px;
-            padding: 30px;
-            background-color: white;
-            border-radius: 5px;
-        }
-
-        .titulo {
-            font-family: Georgia;
-            font-size: 26px;
-            color: #333333;
-        }
-
-        .descripcion {
-            color: #666666;
-            font-size: 15px;
-        }
-
-        .aviso {
-            background-color: #fff7e0;
-            border: 1px solid #e6c766;
-            border-radius: 5px;
-            padding: 10px 15px;
-            font-size: 14px;
-        }
-
-        .lista-autos {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-            gap: 15px;
-        }
-
-        .auto {
-            background-color: #eeeeee;
-            border-radius: 5px;
-            padding: 15px;
-            border: 2px solid transparent;
-        }
-
-        .auto-seleccionado {
-            border: 2px solid #9c2921;
-        }
-
-        .foto {
-            height: 100px;
-            background-color: #bdbdbd;
-            border-radius: 3px;
-            text-align: center;
-            line-height: 100px;
-            color: #777777;
-            font-size: 13px;
-        }
-
-        .auto h3 {
-            margin: 10px 0 5px 0;
-            font-size: 16px;
-        }
-
-        .auto p {
-            margin: 3px 0;
-            font-size: 13px;
-            color: #666666;
-        }
-
-        .precio {
-            color: #9c2921 !important;
-            font-weight: bold;
-            font-size: 15px !important;
-        }
-
-        .formulario {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 15px;
-        }
-
-        .formulario label {
-            display: block;
-            font-size: 14px;
-            margin-bottom: 5px;
-        }
-
-        .campo {
-            width: 100%;
-            box-sizing: border-box;
-            padding: 8px;
-            border: 1px solid #999999;
-            border-radius: 3px;
-            font-size: 14px;
-        }
-
-        .contacto {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px;
-        }
-
-        .caja {
-            background-color: #eeeeee;
-            padding: 20px;
-            border-radius: 5px;
-        }
-
-        .caja h3 {
-            margin-top: 0;
-        }
-
-        .cita {
-            border: 1px solid #bdbdbd;
-            border-left: 5px solid #9c2921;
-            border-radius: 5px;
-            padding: 15px;
-            margin-top: 15px;
-        }
-
-        .cita h3 {
-            margin: 8px 0 5px 0;
-            font-size: 16px;
-        }
-
-        .cita p {
-            margin: 3px 0;
-            font-size: 14px;
-            color: #666666;
-        }
-
-        /* ===== Etiquetas de estado ===== */
-        .estado {
-            font-size: 12px;
-            padding: 3px 10px;
-            border-radius: 10px;
-        }
-
-        .estado-disponible {
-            background-color: #dff0d8;
-            color: #2d6a2d;
-        }
-
-        .estado-apartado {
-            background-color: #dddddd;
-            color: #777777;
-        }
-
-        .estado-pendiente {
-            background-color: #fff3cd;
-            color: #7a5b00;
-        }
-
-        /* ===== Botones ===== */
-        .boton {
-            background-color: #9c2921;
-            color: white;
-            border: none;
-            border-radius: 3px;
-            padding: 8px 18px;
-            font-size: 14px;
-            cursor: pointer;
-            text-decoration: none;
-            display: inline-block;
-        }
-
-        .boton-gris {
-            background-color: #D9D9D9;
-            color: black;
-            border: 1px solid #999999;
-        }
-
-        .nota {
-            font-size: 13px;
-            color: #666666;
-        }
-    </style>
-</head>
-
-<body>
-
-<div class="barra">
-    <span class="logo">Autos Lee</span>
-    <a href="#">Autos disponibles</a>
-    <a href="#">Mis citas</a>
-    <a href="#">Cerrar sesión</a>
-</div>
-
-<div class="contenido">
-    <h2 class="titulo">Agenda una cita para conocer tu auto</h2>
-    <p class="descripcion">
-        Elige el vehículo que quieres ver, llena tus datos y coordina la visita con el administrador.
-    </p>
-    <div class="aviso">Necesitas conexión a internet para solicitar y coordinar tu cita.</div>
-</div>
-
-<div class="contenido">
-    <h2 class="titulo">1. Automóviles disponibles</h2>
-    <p class="descripcion">Selecciona el automóvil que deseas ver.</p>
-
-    <div class="lista-autos">
-
-        <div class="auto auto-seleccionado">
-            <div class="foto">Foto del auto</div>
-            <h3>Toyota Corolla 2022</h3>
-            <p>Sedán · Automático · 28,000 km</p>
-            <p>Color: Blanco</p>
-            <p class="precio">$289,000 MXN</p>
-            <span class="estado estado-disponible">Disponible</span>
-            <br/><br/>
-            <button class="boton">Seleccionado</button>
-        </div>
-
-        <div class="auto">
-            <div class="foto">Foto del auto</div>
-            <h3>Nissan Versa 2021</h3>
-            <p>Sedán · Manual · 41,500 km</p>
-            <p>Color: Gris</p>
-            <p class="precio">$215,000 MXN</p>
-            <span class="estado estado-disponible">Disponible</span>
-            <br/><br/>
-            <button class="boton boton-gris">Seleccionar</button>
-        </div>
-
-        <div class="auto">
-            <div class="foto">Foto del auto</div>
-            <h3>Honda CR-V 2020</h3>
-            <p>SUV · Automático · 52,300 km</p>
-            <p>Color: Rojo</p>
-            <p class="precio">$349,000 MXN</p>
-            <span class="estado estado-disponible">Disponible</span>
-            <br/><br/>
-            <button class="boton boton-gris">Seleccionar</button>
-        </div>
-
-        <div class="auto">
-            <div class="foto">Foto del auto</div>
-            <h3>Mazda 3 2023</h3>
-            <p>Hatchback · Automático · 12,000 km</p>
-            <p>Color: Negro</p>
-            <p class="precio">$365,000 MXN</p>
-            <span class="estado estado-apartado">Apartado</span>
-            <br/><br/>
-            <button class="boton boton-gris" disabled="disabled">No disponible</button>
-        </div>
-
-    </div>
-</div>
-
-<div class="contenido">
-    <h2 class="titulo">2. Datos para coordinar la cita</h2>
-    <p class="descripcion">
-        Auto elegido: <strong>Toyota Corolla 2022</strong> - $289,000 MXN
-    </p>
-
-    <div class="formulario">
-        <div>
-            <label>Nombre completo:</label>
-            <input type="text" class="campo" placeholder="Escribe tu nombre"/>
-        </div>
-        <div>
-            <label>Teléfono:</label>
-            <input type="tel" class="campo" placeholder="Ej. 686 123 4567"/>
-        </div>
-        <div>
-            <label>Correo electrónico:</label>
-            <input type="email" class="campo" placeholder="correo@ejemplo.com"/>
-        </div>
-        <div>
-            <label>Medio de contacto preferido:</label>
-            <select class="campo">
-                <option>WhatsApp</option>
-                <option>Llamada</option>
-                <option>Correo</option>
-            </select>
-        </div>
-        <div>
-            <label>Fecha preferida:</label>
-            <input type="date" class="campo"/>
-        </div>
-        <div>
-            <label>Horario preferido:</label>
-            <select class="campo">
-                <option>09:00</option>
-                <option>10:00</option>
-                <option>11:00</option>
-                <option>12:00</option>
-                <option>16:00</option>
-                <option>17:00</option>
-            </select>
-        </div>
-    </div>
-
-    <br/>
-    <label>Comentarios (opcional):</label>
-    <textarea class="campo" rows="3" placeholder="¿Algo que debamos saber antes de la visita?"></textarea>
-
-    <p class="nota">
-        La fecha es una propuesta. El administrador confirmará la disponibilidad,
-        porque no puede haber dos citas en el mismo día y horario.
-    </p>
-
-    <button class="boton">Enviar solicitud</button>
-    <button class="boton boton-gris">Cancelar</button>
-</div>
-
-<div class="contenido">
-    <h2 class="titulo">3. Continúa la coordinación</h2>
-    <p class="descripcion">Tu solicitud fue enviada. Contacta al administrador para confirmar.</p>
-
-    <div class="contacto">
-
-        <div class="caja">
-            <h3>Contacto del administrador</h3>
-            <p><strong>Nombre:</strong> Carlos Lee</p>
-            <p><strong>Teléfono:</strong> 686 555 0123</p>
-            <p><strong>Correo:</strong> contacto@autoslee.com</p>
-            <p><strong>Horario:</strong> Lun a Sáb, 9:00 a 18:00</p>
-        </div>
-
-        <div class="caja">
-            <h3>Aplicación externa</h3>
-            <p>Abre WhatsApp con tu solicitud para agilizar la confirmación.</p>
-            <a href="#" class="boton">Continuar en WhatsApp</a>
-            <p class="nota">Requiere conexión a internet.</p>
-        </div>
-
-    </div>
-</div>
-
-<div class="contenido">
-    <h2 class="titulo">Mis citas</h2>
-    <p class="descripcion">Aquí verás tus solicitudes y las citas que el administrador te asigne.</p>
-
-    <div class="cita">
-        <span class="estado estado-pendiente">Asignada por el administrador</span>
-        <h3>Honda CR-V 2020 - SUV - Rojo</h3>
-        <p>Fecha: Martes 10 de noviembre, 11:00</p>
-        <p>Atiende: Carlos Lee - 686 555 0123</p>
-        <p>Si esta cita es un error, puedes rechazarla.</p>
+    <ui:define name="contenido">
+        <h1>Agenda una cita para conocer tu auto</h1>
+        <p>Elige el vehículo que quieres ver, llena tus datos y coordina la visita con el administrador.</p>
+        <h:form id="formMensajesCliente">
+            <p:messages id="mensajes" showDetail="true" closable="true"/>
+        </h:form>
+        <p:panel header="Información">
+            <p>Necesitas conexión a internet para solicitar y coordinar tu cita.</p>
+        </p:panel>
         <br/>
-        <button class="boton">Aceptar cita</button>
-        <button class="boton boton-gris">Rechazar cita</button>
-    </div>
 
-    <div class="cita">
-        <span class="estado estado-disponible">Confirmada</span>
-        <h3>Toyota Corolla 2022 - Sedán - Blanco</h3>
-        <p>Fecha: Jueves 12 de noviembre, 10:00</p>
-        <p>Atiende: Carlos Lee - 686 555 0123</p>
+        <h:form id="formAutos">
+            <p:panel header="1. Automóviles disponibles">
+                <p>Selecciona el automóvil que deseas ver.</p>
+                <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:15px;">
+                    <ui:repeat value="#{clienteCitasBean.autos}" var="a">
+                        <p:panel style="#{clienteCitasBean.autoId eq a.id.idAutoSistema and clienteCitasBean.autoAdminId eq a.id.administradorIdAdministrador ? 'border:2px solid #9c2921;' : ''}">
+                            <h3><h:outputText value="#{a.marca} #{a.modelo} #{a.version} #{a.anio}"/></h3>
+                            <p><h:outputText value="#{a.carroceria} - #{a.transmision}"/></p>
+                            <p>Combustible: <h:outputText value="#{a.tipoCombustible}"/></p>
+                            <h3 style="color:#9c2921;">
+                                <h:outputText value="#{a.precioVenta}">
+                                    <f:convertNumber type="currency" currencySymbol="$" maxFractionDigits="0" locale="es_MX"/>
+                                </h:outputText> MXN
+                            </h3>
+                            <p:tag value="Disponible" severity="success"/>
+                            <br/><br/>
+                            <p:commandButton value="#{clienteCitasBean.autoId eq a.id.idAutoSistema and clienteCitasBean.autoAdminId eq a.id.administradorIdAdministrador ? 'Seleccionado' : 'Seleccionar'}"
+                                             icon="pi pi-check"
+                                             action="#{clienteCitasBean.seleccionar(a.id.idAutoSistema, a.id.administradorIdAdministrador)}"
+                                             process="@this"
+                                             update=":formAutos :formSolicitud:autoElegido :seccionContacto"
+                                             styleClass="#{clienteCitasBean.autoId eq a.id.idAutoSistema and clienteCitasBean.autoAdminId eq a.id.administradorIdAdministrador ? '' : 'ui-button-secondary'}"/>
+                        </p:panel>
+                    </ui:repeat>
+                </div>
+                <h:outputText value="Por ahora no hay automóviles disponibles." rendered="#{empty clienteCitasBean.autos}"/>
+            </p:panel>
+        </h:form>
         <br/>
-        <button class="boton boton-gris">Cancelar cita</button>
-    </div>
-</div>
 
-</body>
-</html>
+        <h:form id="formSolicitud">
+            <p:panel header="2. Datos para coordinar la cita">
+                <h:panelGroup id="autoElegido" layout="block">
+                    <h:panelGroup rendered="#{not empty clienteCitasBean.autoSeleccionado}">
+                        <p><strong>Automóvil seleccionado: </strong>
+                            <h:outputText value="#{clienteCitasBean.autoSeleccionado.marca} #{clienteCitasBean.autoSeleccionado.modelo} #{clienteCitasBean.autoSeleccionado.version}"/>
+                            - <h:outputText value="#{clienteCitasBean.autoSeleccionado.precioVenta}">
+                                <f:convertNumber type="currency" currencySymbol="$" maxFractionDigits="0" locale="es_MX"/>
+                            </h:outputText> MXN
+                        </p>
+                    </h:panelGroup>
+                    <h:outputText value="Aún no has seleccionado un automóvil." rendered="#{empty clienteCitasBean.autoSeleccionado}"/>
+                </h:panelGroup>
+
+                <p:panelGrid columns="2" layout="grid" styleClass="ui-fluid">
+                    <p:outputLabel for="nombre" value="Nombre completo:"/>
+                    <p:inputText id="nombre" value="#{clienteCitasBean.usuario.nombre} #{clienteCitasBean.usuario.apellidoPaterno} #{clienteCitasBean.usuario.apellidoMaterno}" disabled="true"/>
+
+                    <p:outputLabel for="telefono" value="Teléfono:"/>
+                    <p:inputText id="telefono" value="#{clienteCitasBean.telefono}" placeholder="Ej. 686 123 4567" required="true" maxlength="20" requiredMessage="Escribe tu teléfono."/>
+
+                    <p:outputLabel for="correo" value="Correo electrónico:"/>
+                    <p:inputText id="correo" value="#{clienteCitasBean.usuario.correoElectronico}" disabled="true"/>
+
+                    <p:outputLabel for="contacto" value="Medio de contacto preferido:"/>
+                    <p:selectOneMenu id="contacto" value="#{clienteCitasBean.contacto}">
+                        <f:selectItem itemLabel="WhatsApp" itemValue="WhatsApp"/>
+                        <f:selectItem itemLabel="Llamada" itemValue="Llamada"/>
+                        <f:selectItem itemLabel="Correo" itemValue="Correo"/>
+                    </p:selectOneMenu>
+
+                    <p:outputLabel for="fecha" value="Fecha preferida:"/>
+                    <p:datePicker id="fecha" value="#{clienteCitasBean.fecha}"
+                                  pattern="dd/MM/yyyy" mindate="#{clienteCitasBean.hoy}"
+                                  showIcon="true" placeholder="Selecciona una fecha"
+                                  required="true" requiredMessage="Elige una fecha."/>
+
+                    <p:outputLabel for="horario" value="Horario preferido:"/>
+                    <p:selectOneMenu id="horario"
+                                     value="#{clienteCitasBean.horario}"
+                                     editable="true"
+                                     required="true"
+                                     requiredMessage="Selecciona o escribe un horario.">
+
+                        <f:selectItem itemLabel="Selecciona un horario"
+                                      itemValue="#{null}"
+                                      noSelectionOption="true"/>
+
+                        <f:selectItem itemLabel="09:00" itemValue="09:00"/>
+                        <f:selectItem itemLabel="10:00" itemValue="10:00"/>
+                        <f:selectItem itemLabel="11:00" itemValue="11:00"/>
+                        <f:selectItem itemLabel="12:00" itemValue="12:00"/>
+                        <f:selectItem itemLabel="13:00" itemValue="13:00"/>
+                        <f:selectItem itemLabel="14:00" itemValue="14:00"/>
+                        <f:selectItem itemLabel="15:00" itemValue="15:00"/>
+                        <f:selectItem itemLabel="16:00" itemValue="16:00"/>
+                        <f:selectItem itemLabel="17:00" itemValue="17:00"/>
+
+                    </p:selectOneMenu>
+                </p:panelGrid>
+                <br/>
+                <p:outputLabel for="comentarios" value="Comentarios (opcional):"/>
+                <p:inputTextarea id="comentarios" value="#{clienteCitasBean.comentarios}" rows="3"
+                                 maxlength="400" placeholder="¿Algo que debamos saber antes de la visita?" style="width:100%;"/>
+                <p>La fecha es una propuesta. No puede haber dos citas en el mismo día y horario.</p>
+                <div style="text-align:center; margin-top:20px;">
+                    <p:commandButton value="Enviar solicitud" icon="pi pi-send"
+                                     action="#{clienteCitasBean.enviarSolicitud}" process="@form"
+                                     update="@form :formMensajesCliente:mensajes :formAutos :seccionContacto :formCitas"
+                                     onclick="var c = document.getElementById('formSolicitud:contacto_input'); if (c &amp;&amp; c.value === 'WhatsApp') { window.waTab = window.open('about:blank', '_blank'); } else { window.waTab = null; }"
+                                     oncomplete="var w = window.waTab; var l = document.getElementById('formSolicitud:waLink'); var u = l ? l.getAttribute('href') : null; if (w) { if (args &amp;&amp; !args.validationFailed &amp;&amp; u &amp;&amp; u.indexOf('https://wa.me/') === 0) { w.location.href = u; } else { w.close(); } } window.waTab = null;"
+                                     onerror="if(window.waTab) { window.waTab.close(); window.waTab = null; }"/>
+                    <h:outputLink id="waLink" value="#{clienteCitasBean.whatsappUrl}" style="display:none;">WhatsApp</h:outputLink>
+                    <p:commandButton value="Cancelar" icon="pi pi-times" action="#{clienteCitasBean.limpiar}"
+                                     process="@this" update="@form :formAutos :seccionContacto" styleClass="ui-button-secondary">
+                        <p:resetInput target="@form"/>
+                    </p:commandButton>
+                </div>
+            </p:panel>
+        </h:form>
+        <br/>
+
+        <h:panelGroup id="seccionContacto" layout="block">
+            <p:panel header="3. Continúa la coordinación" rendered="#{clienteCitasBean.solicitudEnviada}">
+                <p>Tu solicitud fue registrada. Consulta su estado en Mis citas.</p>
+                <h:panelGroup rendered="#{not empty clienteCitasBean.whatsappUrl}">
+                    <p>Abre WhatsApp con el mensaje de tu solicitud para coordinar la visita.</p>
+                    <p>WhatsApp de Autos Lee: <h:outputText value="#{clienteCitasBean.numeroWhatsappDestino}"/></p>
+                    <h:outputLink value="#{clienteCitasBean.whatsappUrl}" target="_blank" styleClass="ui-button ui-widget ui-state-default ui-corner-all ui-button-text-only" style="display:inline-block;padding:8px 18px;text-decoration:none;">
+                        Continuar en WhatsApp
+                    </h:outputLink>
+                </h:panelGroup>
+                <h:panelGroup rendered="#{empty clienteCitasBean.whatsappUrl}">
+                    <p>Medio de contacto registrado: <h:outputText value="#{clienteCitasBean.contacto}"/>.</p>
+                    <p>El administrador podrá consultar tu preferencia de contacto en la solicitud.</p>
+                </h:panelGroup>
+            </p:panel>
+        </h:panelGroup>
+        <br/>
+
+        <h:form id="formCitas">
+            <p:panel header="Mis citas">
+                <p>Aquí verás tus solicitudes y las citas que el administrador te asigne.</p>
+                <h:outputText value="No tienes citas registradas." rendered="#{empty clienteCitasBean.misCitas}"/>
+                <ui:repeat value="#{clienteCitasBean.misCitas}" var="c">
+                    <div style="border:1px solid #bdbdbd; border-left:5px solid #9c2921; border-radius:5px; padding:15px; margin-top:15px;">
+                        <p:tag value="#{c.estado}" severity="#{c.estado.toUpperCase() eq 'CONFIRMADA' ? 'success' : (c.estado.toUpperCase() eq 'RECHAZADA' or c.estado.toUpperCase() eq 'CANCELADA' ? 'danger' : 'warning')}"/>
+                        <h3><h:outputText value="#{c.auto.marca} #{c.auto.modelo} #{c.auto.version} #{c.auto.anio}"/></h3>
+                        <p>Folio: <h:outputText value="#{c.id}"/></p>
+                        <p>Fecha: <h:outputText value="#{c.fecha}"/> - <h:outputText value="#{c.hora}"/></p>
+                        <p>Atiende: <h:outputText value="#{c.administradorIdAdministrador.nombre} #{c.administradorIdAdministrador.apellidoPaterno}"/></p>
+                        <p>Correo: <h:outputText value="#{c.administradorIdAdministrador.correoElectronico}"/></p>
+                        <p><h:outputText value="#{c.comentario}"/></p>
+                        <p:commandButton value="Aceptar cita" icon="pi pi-check" action="#{clienteCitasBean.aceptar(c.id)}"
+                                         rendered="#{c.estado.toUpperCase() eq 'ESPERANDO_RESPUESTA'}" process="@this" update=":formCitas :formMensajesCliente:mensajes"/>
+                        <p:commandButton value="Rechazar cita" icon="pi pi-times" action="#{clienteCitasBean.rechazar(c.id)}"
+                                         rendered="#{c.estado.toUpperCase() eq 'ESPERANDO_RESPUESTA'}" process="@this" update=":formCitas :formMensajesCliente:mensajes" styleClass="ui-button-secondary"/>
+                        <p:commandButton value="Cancelar cita" icon="pi pi-ban" action="#{clienteCitasBean.cancelar(c.id)}"
+                                         rendered="#{c.estado.toUpperCase() eq 'PENDIENTE' or c.estado.toUpperCase() eq 'CONFIRMADA'}" process="@this" update=":formCitas :formMensajesCliente:mensajes" styleClass="ui-button-secondary">
+                            <p:confirm header="Cancelar cita" message="¿Deseas cancelar esta cita?" icon="pi pi-exclamation-triangle"/>
+                        </p:commandButton>
+                    </div>
+                </ui:repeat>
+                <p:confirmDialog global="true">
+                    <p:commandButton value="Sí" type="button" styleClass="ui-confirmdialog-yes" icon="pi pi-check"/>
+                    <p:commandButton value="No" type="button" styleClass="ui-confirmdialog-no ui-button-secondary" icon="pi pi-times"/>
+                </p:confirmDialog>
+            </p:panel>
+        </h:form>
+    </ui:define>
+</ui:composition>
