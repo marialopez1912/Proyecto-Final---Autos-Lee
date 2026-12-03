@@ -19,6 +19,13 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import mx.desarrollo.entity.AutoImagen;
+import java.util.Base64;
+import java.util.HashMap;
+import java.util.Map;
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.net.URLConnection;
 
 @Named("clienteCitasBean")
 @ViewScoped
@@ -41,6 +48,7 @@ public class ClienteCitasBean implements Serializable {
     private String comentarios;
     private String whatsappUrl;
     private boolean solicitudEnviada;
+    private Map<String, String> imagenesAutos = new HashMap<>();
 
     @PostConstruct
     public void init() {
@@ -50,6 +58,7 @@ public class ClienteCitasBean implements Serializable {
                 return;
             }
             autos = ServiceFacadeLocator.getInstanceFacadeAuto().obtenerDisponibles();
+            cargarImagenesAutos();
             cargarCitas();
         } catch (RuntimeException e) {
             error("No se pudieron cargar los datos: " + e.getMessage());
@@ -206,6 +215,45 @@ public class ClienteCitasBean implements Serializable {
         solicitudEnviada = false;
     }
 
+    private void cargarImagenesAutos() {
+
+        imagenesAutos.clear();
+
+        for (Auto auto : autos) {
+            try {
+                List<AutoImagen> imagenes = ServiceFacadeLocator
+                        .getInstanceFacadeAuto()
+                        .obtenerImagenes(auto.getVin());
+
+                for (AutoImagen imagen : imagenes) {
+
+                    byte[] contenido = imagen.getContenido();
+
+                    if (contenido != null && contenido.length > 0) {
+
+                        String tipo = URLConnection.guessContentTypeFromStream(
+                                new ByteArrayInputStream(contenido));
+
+                        if (tipo != null && tipo.startsWith("image/")) {
+
+                            String base64 = Base64.getEncoder()
+                                    .encodeToString(contenido);
+
+                            imagenesAutos.put(auto.getVin(),
+                                    "data:" + tipo + ";base64," + base64);
+
+                            break;
+                        }
+                    }
+                }
+
+            } catch (IOException | RuntimeException e) {
+                System.err.println("No se pudo cargar la imagen: "
+                        + e.getMessage());
+            }
+        }
+    }
+
     private void info(String mensaje) {
         mostrarMensaje(FacesMessage.SEVERITY_INFO, mensaje);
     }
@@ -217,6 +265,10 @@ public class ClienteCitasBean implements Serializable {
 
     private void mostrarMensaje(FacesMessage.Severity severity, String mensaje) {
         FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(severity, mensaje, null));
+    }
+
+    public Map<String, String> getImagenesAutos() {
+        return imagenesAutos;
     }
 
     public Usuario getUsuario() { return loginUI.getUsuario(); }
