@@ -1,8 +1,4 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
+
 package ui;
 
 import helper.AutoHelper;
@@ -12,21 +8,20 @@ import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
-import org.primefaces.component.fileupload.FileUpload;
+import mx.desarrollo.entity.AutoImagen;
 import org.primefaces.event.FileUploadEvent;
 import org.primefaces.model.file.UploadedFile;
 
 import java.io.InputStream;
 import java.io.Serializable;
 import java.util.ArrayList;
-import java.util.InputMismatchException;
 import java.util.List;
-import java.util.Locale;
-
 
 @Named("AutoExtrasBeanUI")
 @SessionScoped
 public class AutoExtrasBeanUI implements Serializable {
+
+    private static final long serialVersionUID = 1L;
 
     @Inject
     private AutoBeanUI autoBeanUI;
@@ -38,194 +33,278 @@ public class AutoExtrasBeanUI implements Serializable {
     private List<String> opcionesSeguridad;
     private List<String> seguridadSeleccionado;
     private List<String> seguridadExtra;
-    private List<String> imagenes = new ArrayList<>();
 
-    /**
-     * Metodo postconstructor todo lo que este dentro de este metodo
-     * sera la primero que haga cuando cargue la pagina
-     */
+    private List<AutoImagen> imagenes = new ArrayList<>();
 
     @PostConstruct
     public void init() {
+
         opcionesEquipamiento = new ArrayList<>(List.of(
-                "Aire Acondicionado", "Vidrios electricos", "Bluetooth",
-                "Controles al volante", "Freno de emergencia", "Camara de reversa",
-                "Pantallas tactiles"));
+                "Aire Acondicionado",
+                "Vidrios electricos",
+                "Bluetooth",
+                "Controles al volante",
+                "Freno de emergencia",
+                "Camara de reversa",
+                "Pantallas tactiles"
+        ));
 
         equipamientoSeleccionado = new ArrayList<>();
         equipamientoExtra = new ArrayList<>();
 
         opcionesSeguridad = new ArrayList<>(List.of(
-                "Bolsas de aire", "Sistema de frenos", "Iluminacion",
-                "Asistencia de conduccion", "Seguro para niños"
+                "Bolsas de aire",
+                "Sistema de frenos",
+                "Iluminacion",
+                "Asistencia de conduccion",
+                "Seguro para niños"
         ));
 
         seguridadSeleccionado = new ArrayList<>();
         seguridadExtra = new ArrayList<>();
     }
 
-    public void guardarEquipamiento(){
+    private String obtenerVINActual() {
 
-        try{
-            String vin = autoBeanUI.getVinRegistrado();
-            if(autoBeanUI.getVinRegistrado() == null || vin.trim().isEmpty()) {
-                FacesContext.getCurrentInstance().addMessage(null,
-                        new FacesMessage(
-                                FacesMessage.SEVERITY_WARN,
-                                "Aviso",
-                                "No se ha encontrado el auto"
-                        ));
-                return;
+        if (autoBeanUI == null) {
+            throw new IllegalStateException(
+                    "No se pudo acceder a la información del automóvil"
+            );
+        }
 
+        String vin = autoBeanUI.getVinRegistrado();
 
-            }else{
-                List<String> listaEquipamiento = new ArrayList<>();
-                if(equipamientoSeleccionado != null){
-                    listaEquipamiento.addAll(equipamientoSeleccionado);
-                }
-                if(equipamientoExtra != null){
-                    listaEquipamiento.addAll(equipamientoExtra);
-                }
+        if (vin == null || vin.trim().isEmpty()) {
+            throw new IllegalStateException(
+                    "No se ha encontrado un automóvil registrado"
+            );
+        }
 
-                if(listaEquipamiento.isEmpty()){
+        System.out.println(
+                "VIN utilizado en AutoExtrasBeanUI: " + vin
+        );
 
-                    FacesContext.getCurrentInstance().addMessage(null,
-                            new FacesMessage(
-                                    FacesMessage.SEVERITY_WARN,
-                                    "Aviso",
-                                    "No hay elementos seleccionados"
-                            ));
-                    return;
-                }else{
-                    AutoHelper.guardarEquipamiento(vin, listaEquipamiento);
-                    FacesContext.getCurrentInstance().addMessage(null,
-                            new FacesMessage(
-                                    FacesMessage.SEVERITY_INFO,
-                                    "Exito",
-                                    "Elementos tecnologicos registrados"
-                            ));
-                    equipamientoExtra = new ArrayList<>();
-                    equipamientoSeleccionado = new ArrayList<>();
-                }
+        return vin.trim();
+    }
+
+    public void guardarEquipamiento() {
+
+        try {
+
+            String vin = obtenerVINActual();
+
+            List<String> listaEquipamiento = new ArrayList<>();
+
+            if (equipamientoSeleccionado != null) {
+                listaEquipamiento.addAll(equipamientoSeleccionado);
             }
-        }catch (IllegalStateException e){
-            e.printStackTrace();
-            FacesContext.getCurrentInstance().addMessage(null,
-                    new FacesMessage(
-                            FacesMessage.SEVERITY_WARN,
-                            "Aviso",
-                            "Error al registrar los datos"
-                    ));
 
-        }catch(Exception e){
+            if (equipamientoExtra != null) {
+                listaEquipamiento.addAll(equipamientoExtra);
+            }
+
+            if (listaEquipamiento.isEmpty()) {
+
+                mostrarMensaje(
+                        FacesMessage.SEVERITY_WARN,
+                        "Aviso",
+                        "Selecciona al menos un elemento de equipamiento"
+                );
+
+                return;
+            }
+
+            System.out.println("Guardando equipamiento para VIN: " + vin);
+            System.out.println("Elementos: " + listaEquipamiento);
+
+            AutoHelper.guardarEquipamiento(
+                    vin,
+                    listaEquipamiento
+            );
+
+            mostrarMensaje(
+                    FacesMessage.SEVERITY_INFO,
+                    "Éxito",
+                    "Equipamiento registrado correctamente"
+            );
+
+            equipamientoSeleccionado = new ArrayList<>();
+            equipamientoExtra = new ArrayList<>();
+
+        } catch (IllegalStateException e) {
+
             e.printStackTrace();
 
-            FacesContext.getCurrentInstance().addMessage(null,
-                    new FacesMessage(
-                            FacesMessage.SEVERITY_ERROR,
-                            "Error",
-                            "No se pudo realizar el registro de elementos"
-                    ));
+            mostrarMensaje(
+                    FacesMessage.SEVERITY_WARN,
+                    "Aviso",
+                    e.getMessage()
+            );
+
+        } catch (Exception e) {
+
+            e.printStackTrace();
+
+            mostrarMensaje(
+                    FacesMessage.SEVERITY_ERROR,
+                    "Error",
+                    "No se pudo guardar el equipamiento"
+            );
         }
     }
 
-    public void guardarSeguridad(){
+    public void guardarSeguridad() {
 
-        try{
-            String vin = autoBeanUI.getVinRegistrado();
-            if(autoBeanUI.getVinRegistrado() == null || vin.trim().isEmpty()) {
-                FacesContext.getCurrentInstance().addMessage(null,
-                        new FacesMessage(
-                                FacesMessage.SEVERITY_WARN,
-                                "Aviso",
-                                "No se ha encontrado el auto"
-                        ));
-                return;
+        try {
 
+            String vin = obtenerVINActual();
 
-            }else{
-                List<String> listaSeguridad = new ArrayList<>();
-                if(seguridadSeleccionado != null){
-                    listaSeguridad.addAll(seguridadSeleccionado);
-                }
-                if(seguridadExtra != null){
-                    listaSeguridad.addAll(seguridadExtra);
-                }
+            List<String> listaSeguridad = new ArrayList<>();
 
-                if(listaSeguridad.isEmpty()){
-
-                    FacesContext.getCurrentInstance().addMessage(null,
-                            new FacesMessage(
-                                    FacesMessage.SEVERITY_WARN,
-                                    "Aviso",
-                                    "No hay elementos seleccionados"
-                            ));
-                    return;
-                }else{
-                    AutoHelper.guardarSeguridad(vin, listaSeguridad);
-                    FacesContext.getCurrentInstance().addMessage(null,
-                            new FacesMessage(
-                                    FacesMessage.SEVERITY_INFO,
-                                    "Exito",
-                                    "Elementos de seguridad registrados"
-                            ));
-                    seguridadExtra = new ArrayList<>();
-                    seguridadSeleccionado = new ArrayList<>();
-                }
+            if (seguridadSeleccionado != null) {
+                listaSeguridad.addAll(seguridadSeleccionado);
             }
-        }catch (IllegalStateException e){
-            e.printStackTrace();
-            FacesContext.getCurrentInstance().addMessage(null,
-                    new FacesMessage(
-                            FacesMessage.SEVERITY_WARN,
-                            "Aviso",
-                            "Error al registrar los datos"
-                    ));
 
-        }catch(Exception e){
+            if (seguridadExtra != null) {
+                listaSeguridad.addAll(seguridadExtra);
+            }
+
+            if (listaSeguridad.isEmpty()) {
+
+                mostrarMensaje(
+                        FacesMessage.SEVERITY_WARN,
+                        "Aviso",
+                        "Selecciona al menos un elemento de seguridad"
+                );
+
+                return;
+            }
+
+            System.out.println("Guardando seguridad para VIN: " + vin);
+            System.out.println("Elementos: " + listaSeguridad);
+
+            AutoHelper.guardarSeguridad(
+                    vin,
+                    listaSeguridad
+            );
+
+            mostrarMensaje(
+                    FacesMessage.SEVERITY_INFO,
+                    "Éxito",
+                    "Equipamiento de seguridad registrado correctamente"
+            );
+
+            seguridadSeleccionado = new ArrayList<>();
+            seguridadExtra = new ArrayList<>();
+
+        } catch (IllegalStateException e) {
+
             e.printStackTrace();
 
-            FacesContext.getCurrentInstance().addMessage(null,
-                    new FacesMessage(
-                            FacesMessage.SEVERITY_ERROR,
-                            "Error",
-                            "No se pudo realizar el registro de elementos"
-                    ));
+            mostrarMensaje(
+                    FacesMessage.SEVERITY_WARN,
+                    "Aviso",
+                    e.getMessage()
+            );
+
+        } catch (Exception e) {
+
+            e.printStackTrace();
+
+            mostrarMensaje(
+                    FacesMessage.SEVERITY_ERROR,
+                    "Error",
+                    "No se pudo guardar la seguridad"
+            );
         }
     }
 
-    public void subirImagen(FileUploadEvent event){
-        try{
-            String vin = autoBeanUI.getVinRegistrado();
-            if(vin == null || vin.trim().isEmpty()){
-                FacesContext.getCurrentInstance().addMessage(null,
-                        new FacesMessage(FacesMessage.SEVERITY_WARN, "Aviso", "No se ha encontrado el auto"));
-                return;
-            }
+    public void subirImagen(FileUploadEvent event) {
+
+        try {
+
+            String vin = obtenerVINActual();
+
             UploadedFile archivo = event.getFile();
-            try(InputStream in = archivo.getInputStream()){
-                AutoHelper.guardarImagen(vin, archivo.getFileName(), in);
+
+            if (archivo == null || archivo.getSize() == 0) {
+
+                mostrarMensaje(
+                        FacesMessage.SEVERITY_WARN,
+                        "Aviso",
+                        "Selecciona una imagen válida"
+                );
+
+                return;
             }
+
+            System.out.println("Guardando imagen para VIN: " + vin);
+            System.out.println("Nombre de imagen: " + archivo.getFileName());
+
+            try (InputStream in = archivo.getInputStream()) {
+
+                AutoHelper.guardarImagen(
+                        vin,
+                        archivo.getFileName(),
+                        in
+                );
+            }
+
             imagenes = AutoHelper.obtenerImagenes(vin);
-            FacesContext.getCurrentInstance().addMessage(null,
-                    new FacesMessage(FacesMessage.SEVERITY_INFO, "Exito", "Imagenes cargadas: " + archivo.getFileName()));
-        }catch(IllegalStateException e){
-            FacesContext.getCurrentInstance().addMessage(null,
-                    new FacesMessage(FacesMessage.SEVERITY_WARN, "Aviso", e.getMessage()));
-        }catch (Exception e){
+
+            mostrarMensaje(
+                    FacesMessage.SEVERITY_INFO,
+                    "Éxito",
+                    "Imagen guardada correctamente: " + archivo.getFileName()
+            );
+
+        } catch (IllegalStateException e) {
+
             e.printStackTrace();
-            FacesContext.getCurrentInstance().addMessage(null,
-                    new FacesMessage(FacesMessage.SEVERITY_ERROR, "Error", "No se pudieron cargar las imagenes"));
+
+            mostrarMensaje(
+                    FacesMessage.SEVERITY_WARN,
+                    "Aviso",
+                    e.getMessage()
+            );
+
+        } catch (Exception e) {
+
+            e.printStackTrace();
+
+            mostrarMensaje(
+                    FacesMessage.SEVERITY_ERROR,
+                    "Error",
+                    "No se pudo guardar la imagen"
+            );
         }
     }
 
-    public void cargarImagenes(){
-        try{
-            String vin = autoBeanUI.getVinRegistrado();
-            imagenes = (vin == null || vin.trim().isEmpty()) ? new ArrayList<>() : AutoHelper.obtenerImagenes(vin);
-        }catch(Exception e){
+    public void cargarImagenes() {
+
+        try {
+
+            String vin = obtenerVINActual();
+
+            imagenes = AutoHelper.obtenerImagenes(vin);
+
+        } catch (Exception e) {
+
+            e.printStackTrace();
+
             imagenes = new ArrayList<>();
         }
+    }
+
+    private void mostrarMensaje(
+            FacesMessage.Severity severidad,
+            String titulo,
+            String detalle) {
+
+        FacesContext.getCurrentInstance().addMessage(
+                null,
+                new FacesMessage(severidad, titulo, detalle)
+        );
     }
 
     public List<String> getOpcionesEquipamiento() {
@@ -276,11 +355,11 @@ public class AutoExtrasBeanUI implements Serializable {
         this.seguridadExtra = seguridadExtra;
     }
 
-    public List<String> getImagenes() {
+    public List<AutoImagen> getImagenes() {
         return imagenes;
     }
 
-    public void setImagenes(List<String> imagenes) {
+    public void setImagenes(List<AutoImagen> imagenes) {
         this.imagenes = imagenes;
     }
 }

@@ -1,12 +1,13 @@
 package mx.desarrollo.entity;
 
-import jakarta.persistence.*;
-import org.hibernate.annotations.OnDelete;
-import org.hibernate.annotations.OnDeleteAction;
+import jakarta.persistence.EmbeddedId;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "auto_seguridad")
 public class AutoSeguridad {
+
     @EmbeddedId
     private AutoSeguridadId id;
 
@@ -17,5 +18,4 @@ public class AutoSeguridad {
     public void setId(AutoSeguridadId id) {
         this.id = id;
     }
-
 }

@@ -28,6 +28,14 @@ public class AutoDAO extends AbstractDAO<Auto> {
                 .setParameter("estado", EstadoAuto.DISPONIBLE).getResultList();
     }
 
+    public List<AutoImagen> obtenerImagenes(Integer idAutoSistema) {
+        return entityManager
+                .createQuery("SELECT i FROM AutoImagen i WHERE i.id.idAutoSistema = :id",
+                        AutoImagen.class)
+                .setParameter("id", idAutoSistema)
+                .getResultList();
+    }
+
     public void guardarAuto(Auto auto, Integer administradorId) {
 
         EntityTransaction transaction = entityManager.getTransaction();
@@ -89,8 +97,6 @@ public class AutoDAO extends AbstractDAO<Auto> {
             throw e;
         }
     }
-
-
 
     public void registrarVenta(String VIN){
         EntityTransaction transaction = entityManager.getTransaction();

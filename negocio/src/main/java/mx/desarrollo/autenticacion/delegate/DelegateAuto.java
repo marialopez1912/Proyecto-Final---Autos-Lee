@@ -231,44 +231,58 @@ public class DelegateAuto {
         ServiceLocator.getInstanceAutoDAO().update(auto);
     }
 
-    public void guardarImagen(String VIN, String nombreOriginal, InputStream contenido){
+    public void guardarImagen(String VIN, String nombreOriginal, InputStream contenido) {
+
         Auto auto = ServiceLocator.getInstanceAutoDAO().buscarPorVIN(VIN);
-        if(auto == null){
+
+        if (auto == null) {
             throw new IllegalStateException("No se encontro el auto");
         }
-        String nombre = (nombreOriginal == null) ? "" : nombreOriginal.toLowerCase();
-        String extension = nombre.contains(".") ? nombre.substring(nombre.lastIndexOf('.')) : "";
-        if(!List.of(".jpg", ".jpeg", ".png").contains(extension)){
-            throw new IllegalStateException("Formato no permitido. Solo png, jpg, jpeg");
+
+        String nombre = (nombreOriginal == null)
+                ? ""
+                : nombreOriginal.toLowerCase();
+
+        String extension = nombre.contains(".")
+                ? nombre.substring(nombre.lastIndexOf('.'))
+                : "";
+
+        if (!List.of(".jpg", ".jpeg", ".png").contains(extension)) {
+            throw new IllegalStateException(
+                    "Formato no permitido. Solo png, jpg, jpeg"
+            );
         }
 
         Integer idAuto = auto.getId().getIdAutoSistema();
-        if(ServiceLocator.getInstanceAutoImagenDAO().obtenerPorAuto(idAuto).size() >= 10){
+
+        if (ServiceLocator.getInstanceAutoImagenDAO()
+                .obtenerPorAuto(idAuto).size() >= 10) {
             throw new IllegalStateException("Maximo de 10 imagenes");
         }
 
-        String archivo = idAuto + "_" + UUID.randomUUID().toString().substring(0,8) + extension;
-        Path destino = ImagenStorage.carpeta().resolve(archivo);
-        try{
-            Files.copy(contenido, destino);
-            ServiceLocator.getInstanceAutoImagenDAO().guardar(idAuto, archivo);
+        String archivo = idAuto + "_"
+                + UUID.randomUUID().toString().substring(0, 8)
+                + extension;
 
-        }catch(IOException e){
-            throw new IllegalStateException("No se pudo guardar el archivo");
-        }catch(RuntimeException e){
-            try{
-                Files.deleteIfExists(destino);
-            }catch(IOException ignorada){}
-            throw e;
+        try {
+            byte[] bytes = contenido.readAllBytes();
+
+            ServiceLocator.getInstanceAutoImagenDAO()
+                    .guardar(idAuto, archivo, bytes);
+
+        } catch (IOException e) {
+            throw new IllegalStateException("No se pudo leer la imagen");
         }
     }
+    public List<AutoImagen> obtenerImagenes(String VIN) {
 
-    public List<String> obtenerImagenes(String VIN){
         Auto auto = ServiceLocator.getInstanceAutoDAO().buscarPorVIN(VIN);
-        if(auto == null){
+
+        if (auto == null) {
             throw new IllegalStateException("No se encontro el auto");
         }
-        return ServiceLocator.getInstanceAutoImagenDAO().obtenerPorAuto(auto.getId().getIdAutoSistema())
-                .stream().map(i -> i.getId().getArchivo()).toList();
+
+        return ServiceLocator.getInstanceAutoImagenDAO()
+                .obtenerPorAuto(auto.getId().getIdAutoSistema());
     }
 }

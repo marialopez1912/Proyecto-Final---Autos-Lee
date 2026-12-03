@@ -10,57 +10,99 @@
 
         <h1>Equipamiento del auto</h1>
 
+        <p:messages id="messages"
+                    showDetail="true"
+                    closable="true"
+                    autoUpdate="true"/>
+
+        <h:form id="formFotos" enctype="multipart/form-data">
+
+            <p:panel header="Fotografías del automóvil">
+
+                <p:fileUpload
+                        listener="#{AutoExtrasBeanUI.subirImagen}"
+                        mode="advanced"
+                        multiple="true"
+                        auto="true"
+                        label="Elegir fotos"
+                        allowTypes="/(\.|\/)(gif|jpe?g|png|webp)$/"
+                        sizeLimit="5000000"
+                        update=":messages"/>
+
+            </p:panel>
+
+        </h:form>
+
+        <br/>
 
         <h:form id="formEquipamiento">
 
-            <p:messages id="messages" showDetail="true" closable="true" autoUpdate="true"/>
+            <p:panel header="Equipamiento tecnológico">
 
-            <!--Cargar imagenes-->
-            <p:panel title="Fotografías">
-                <p:outputPanel id="panelFotos">
-                    <p:fileUpload listener="#{AutoExtrasBeanUI.subirImagen}" mode="advanced"
-                                  multiple="true" auto="true" label="Elegir fotos"
-                                  allowTypes="/(\.|\/)(gif|jpe?g|png|webp)$/" sizeLimit="5000000"
-                                  update="panelFotos"/>
+                <p:selectManyCheckbox
+                        value="#{AutoExtrasBeanUI.equipamientoSeleccionado}"
+                        layout="grid"
+                        columns="2">
 
-                    <ui:repeat value="#{AutoExtrasBeanUI.imagenes}" var="img">
-                        <img src="#{request.contextPath}/imagenes/#{img}" width="180"
-                             style="margin:6px; border-radius:6px;"/>
-                    </ui:repeat>
-                </p:outputPanel>
-            </p:panel>
+                    <f:selectItems
+                            value="#{AutoExtrasBeanUI.opcionesEquipamiento}"/>
 
-            <p:panel header="Equipamiento Tecnologico">
-                <p:selectManyCheckbox value="#{AutoExtrasBeanUI.equipamientoSeleccionado}" layout="grid" columns="2">
-                    <f:selectItems value="#{AutoExtrasBeanUI.opcionesEquipamiento}"/>
                 </p:selectManyCheckbox>
 
-                <p:outputLabel for="AdicionalesTecnologico" value="Escribe otros elementos tecnologicos:"/>
+                <p:outputLabel
+                        for="AdicionalesTecnologico"
+                        value="Escribe otros elementos tecnológicos:"/>
 
-                <p:chips id="AdicionalesTecnologico" value="#{AutoExtrasBeanUI.equipamientoExtra}"/>
+                <p:chips
+                        id="AdicionalesTecnologico"
+                        value="#{AutoExtrasBeanUI.equipamientoExtra}"/>
 
-                <p:commandButton value="Guardar equipamiento tecnologico"
-                                 actionListener="#{AutoExtrasBeanUI.guardarEquipamiento()}"
-                                 update="@form"/>
-            </p:panel>
+                <br/>
 
-            <p:panel header="Equipamiento de Seguridad">
-                <p:selectManyCheckbox value="#{AutoExtrasBeanUI.seguridadSeleccionado}" layout="grid" columns="2">
-                    <f:selectItems value="#{AutoExtrasBeanUI.opcionesSeguridad}"/>
-                </p:selectManyCheckbox>
+                <p:commandButton
+                        value="Guardar equipamiento tecnológico"
+                        action="#{AutoExtrasBeanUI.guardarEquipamiento}"
+                        process="@form"
+                        update="@form :messages"/>
 
-                <p:outputLabel for="AdicionalesSeguridad" value="Escribe otros elementos de seguridad:"/>
-
-                <p:chips id="AdicionalesSeguridad" value="#{AutoExtrasBeanUI.seguridadExtra}"/>
-
-                <p:commandButton value="Guardar equipamiento de seguridad"
-                                 actionListener="#{AutoExtrasBeanUI.guardarSeguridad()}"
-                                 update="@form"/>
             </p:panel>
 
             <br/>
 
-            <h:link outcome="panel.xhtml" value="Regresar al menu"/>
+            <p:panel header="Equipamiento de seguridad">
+
+                <p:selectManyCheckbox
+                        value="#{AutoExtrasBeanUI.seguridadSeleccionado}"
+                        layout="grid"
+                        columns="2">
+
+                    <f:selectItems
+                            value="#{AutoExtrasBeanUI.opcionesSeguridad}"/>
+
+                </p:selectManyCheckbox>
+
+                <p:outputLabel
+                        for="AdicionalesSeguridad"
+                        value="Escribe otros elementos de seguridad:"/>
+
+                <p:chips
+                        id="AdicionalesSeguridad"
+                        value="#{AutoExtrasBeanUI.seguridadExtra}"/>
+
+                <br/>
+
+                <p:commandButton
+                        value="Guardar equipamiento de seguridad"
+                        action="#{AutoExtrasBeanUI.guardarSeguridad}"
+                        process="@form"
+                        update="@form :messages"/>
+
+            </p:panel>
+
+            <br/>
+
+            <h:link outcome="panel.xhtml"
+                    value="Regresar al menú"/>
 
         </h:form>
 

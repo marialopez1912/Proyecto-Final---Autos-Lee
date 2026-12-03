@@ -2,6 +2,7 @@ package helper;
 
 import mx.desarrollo.autenticacion.integration.ServiceFacadeLocator;
 import mx.desarrollo.entity.Auto;
+import mx.desarrollo.entity.AutoImagen;
 import mx.desarrollo.entity.Gasto;
 
 import java.io.InputStream;
@@ -30,6 +31,10 @@ public class AutoHelper {
 
     public static List<Auto> obtenerDisponibles(){ return ServiceFacadeLocator.getInstanceFacadeAuto().obtenerDisponibles();}
 
+    public static List<AutoImagen> obtenerImagenes(String VIN) {
+        return ServiceFacadeLocator.getInstanceFacadeAuto()
+                .obtenerImagenes(VIN);
+    }
     public static void guardarEquipamiento(String VIN, List<String> elementos){
         ServiceFacadeLocator.getInstanceFacadeAuto().guardarEquipamiento(VIN, elementos);
     }
@@ -56,9 +61,5 @@ public class AutoHelper {
 
     public static void guardarImagen(String VIN, String nombre, InputStream contenido){
         ServiceFacadeLocator.getInstanceFacadeAuto().guardarImagen(VIN, nombre, contenido);
-    }
-
-    public static List<String> obtenerImagenes(String VIN){
-        return ServiceFacadeLocator.getInstanceFacadeAuto().obtenerImagenes(VIN);
     }
 }
