@@ -1,8 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package ui;
 
 import helper.AutoHelper;
@@ -13,13 +8,13 @@ import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
 import jakarta.inject.Named;
 import jakarta.inject.Inject;
-import mx.desarrollo.entity.Administrador;
-import mx.desarrollo.entity.Auto;
-import mx.desarrollo.entity.AutoId;
-import mx.desarrollo.entity.EstadoAuto;
+import mx.desarrollo.entity.*;
 import org.primefaces.PrimeFaces;
 import org.primefaces.event.FlowEvent;
+import org.primefaces.model.DefaultStreamedContent;
+import org.primefaces.model.StreamedContent;
 import java.util.*;
+import java.io.ByteArrayInputStream;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -44,14 +39,12 @@ public class AutoBeanUI implements Serializable {
     private List<Auto> autosFiltrados;
     private Auto autoEditado;
 
+    private List<AutoImagen> imagenesAuto = new ArrayList<>();
+
     public AutoBeanUI() {
         loginHelper = new LoginHelper();
     }
 
-    /**
-     * Metodo postconstructor todo lo que este dentro de este metodo
-     * sera la primero que haga cuando cargue la pagina
-     */
 
     @PostConstruct
     public void init() {
@@ -111,10 +104,6 @@ public class AutoBeanUI implements Serializable {
                 auto.setId(new AutoId());
             }
 
-            if (auto.getId() == null) {
-                auto.setId(new AutoId());
-            }
-
             calcular();
 
             AutoHelper.saveAuto(auto, administradorId);
@@ -151,7 +140,6 @@ public class AutoBeanUI implements Serializable {
     public void nuevoRegistro(){
         autoGuardado = false;
         vinRegistrado = null;
-
     }
 
     public void consultarAutos() {
@@ -180,8 +168,10 @@ public class AutoBeanUI implements Serializable {
         }
     }
 
-
     public void consultarAutosDisponibles() {
+        autosFiltrados = null;
+        autoSeleccionado = null;
+        imagenesAuto = new ArrayList<>();
         try {
             listaAutos = AutoHelper.obtenerDisponibles();
 
@@ -206,9 +196,92 @@ public class AutoBeanUI implements Serializable {
         }
     }
 
+
+    public void cargarImagenes() {
+
+        imagenesAuto = new ArrayList<>();
+
+        if (autoSeleccionado == null) {
+            return;
+        }
+
+        try {
+            List<AutoImagen> resultado =
+                    AutoHelper.obtenerImagenes(autoSeleccionado.getVin());
+
+            if (resultado != null) {
+                imagenesAuto = resultado;
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+
+            FacesContext.getCurrentInstance().addMessage(
+                    null,
+                    new FacesMessage(
+                            FacesMessage.SEVERITY_ERROR,
+                            "Error",
+                            "No se pudieron cargar las imagenes"
+                    )
+            );
+        }
+    }
+
+    public List<AutoImagen> getImagenesAuto() {
+        return imagenesAuto;
+    }
+
+    private AutoImagen obtenerPrimeraImagenConContenido() {
+
+        if (imagenesAuto == null) {
+            return null;
+        }
+
+        for (AutoImagen imagen : imagenesAuto) {
+
+            if (imagen != null
+                    && imagen.getContenido() != null
+                    && imagen.getContenido().length > 0) {
+                return imagen;
+            }
+        }
+
+        return null;
+    }
+
+    public boolean isTieneImagen() {
+        return obtenerPrimeraImagenConContenido() != null;
+    }
+
+    public StreamedContent getImagenAuto() {
+
+        AutoImagen imagen = obtenerPrimeraImagenConContenido();
+
+        if (imagen == null) {
+            return null;
+        }
+
+        byte[] bytes = imagen.getContenido();
+
+        String archivo = imagen.getId().getArchivo().toLowerCase();
+
+        String tipo = "image/jpeg";
+
+        if (archivo.endsWith(".png")) {
+            tipo = "image/png";
+        }
+
+        return DefaultStreamedContent.builder()
+                .name(imagen.getId().getArchivo())
+                .contentType(tipo)
+                .stream(() -> new ByteArrayInputStream(bytes))
+                .build();
+    }
+
+
     public void buscar() {
         autosFiltrados = null;
-        System.out.println("Entro a buscar"); //solo para asegurar q funciona pq no quiere funcionar
+        System.out.println("Entro a buscar");
         try {
             if (vinBusqueda == null || vinBusqueda.trim().isEmpty()) {
                 listaAutos = AutoHelper.obtenerTodos();
@@ -235,7 +308,6 @@ public class AutoBeanUI implements Serializable {
         }
     }
 
-
     public void darDeBajaAuto(){
         System.out.println("Intento de dar de baja");
         try{
@@ -255,14 +327,11 @@ public class AutoBeanUI implements Serializable {
                 buscar();
             }
 
-
-
         }catch(Exception e){
             FacesContext.getCurrentInstance().addMessage(null,
                     new FacesMessage(FacesMessage.SEVERITY_ERROR, "Error",
                             "Error al realizar la operacion"));
         }
-
     }
 
     public void registrarVenta(){
@@ -284,14 +353,11 @@ public class AutoBeanUI implements Serializable {
                 buscar();
             }
 
-
-
         }catch(Exception e){
             FacesContext.getCurrentInstance().addMessage(null,
                     new FacesMessage(FacesMessage.SEVERITY_ERROR, "Error",
                             "Error al realizar la operacion"));
         }
-
     }
 
     public void prepararEdicion(){
@@ -350,6 +416,14 @@ public class AutoBeanUI implements Serializable {
         return listaAutos.stream().map(Auto::getMarca).distinct().sorted().toList();
     }
 
+    public List<Auto> getAutosFiltrados() {
+        return autosFiltrados;
+    }
+
+    public void setAutosFiltrados(List<Auto> autosFiltrados) {
+        this.autosFiltrados = autosFiltrados;
+    }
+
     public Auto getAutoEditado() {
         return autoEditado;
     }
@@ -361,6 +435,7 @@ public class AutoBeanUI implements Serializable {
     public List<Auto> getListaAutos() {
         return listaAutos;
     }
+
     public Auto getAuto() { return auto; }
 
     public void setAuto(Auto auto) {

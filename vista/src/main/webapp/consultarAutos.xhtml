@@ -14,9 +14,7 @@
 
         <h:form id="formAutos">
 
-            <p:messages id="messages"
-                        showDetail="true"
-                        closable="true"/>
+            <p:messages id="messages" showDetail="true" closable="true"/>
 
             <p:panel header="Autos registrados">
 
@@ -32,29 +30,31 @@
                              paginator="true"
                              rows="5"
                              emptyMessage="No hay autos registrados."
-                             filteredValue="#{AutoBeanUI.autosFiltrados}" sortBy="#{auto.precioVenta}" sortOrder="descending"
+                             filteredValue="#{AutoBeanUI.autosFiltrados}"
+                             sortBy="#{auto.precioVenta}" sortOrder="descending"
                              responsiveLayout="scroll"
-                             paginatorPosition="bottom">
+                             paginatorPosition="bottom"
+                             selectionMode="single"
+                             selection="#{AutoBeanUI.autoSeleccionado}"
+                             rowKey="#{auto.id.idAutoSistema}">
+
+                    <p:ajax event="rowSelect"
+                            listener="#{AutoBeanUI.cargarImagenes}"
+                            update=":formAutos:detalleAuto"
+                            oncomplete="PF('dlgDetalleAuto').show()"/>
 
                     <p:column headerText="ID" sortBy="#{auto.id.idAutoSistema}">
                         <h:outputText value="#{auto.id.idAutoSistema}"/>
                     </p:column>
 
-
-
-                    <p:column headerText="Marca" sortBy="#{auto.marca}" filterBy="#{auto.marca}" filterMatchMode="exact">
+                    <p:column headerText="Marca" sortBy="#{auto.marca}"
+                              filterBy="#{auto.marca}" filterMatchMode="exact">
                         <f:facet name="filter">
-                            <p:selectOneMenu onchange="PF('tablaAuto').filter()">
+                            <p:selectOneMenu onchange="PF('tablaAutos').filter()">
                                 <f:selectItem itemLabel="Todas" itemValue="#{null}" noSelectionOption="true"/>
                                 <f:selectItems value="#{AutoBeanUI.marcas}"/>
                             </p:selectOneMenu>
                         </f:facet>
-                        <h:outputText value="#{auto.marca}"/>
-                    </p:column>
-
-
-
-                    <p:column headerText="Marca">
                         <h:outputText value="#{auto.marca}"/>
                     </p:column>
 
@@ -87,6 +87,71 @@
                 </p:dataTable>
 
             </p:panel>
+
+            <p:dialog header="Detalle del auto"
+                      widgetVar="dlgDetalleAuto"
+                      modal="true"
+                      draggable="false"
+                      resizable="false"
+                      responsive="true"
+                      width="700">
+
+                <p:outputPanel id="detalleAuto">
+                    <p:outputPanel rendered="#{AutoBeanUI.autoSeleccionado != null}">
+
+                        <div style="display:flex; gap:20px; flex-wrap:wrap;">
+
+
+                                <!-- Imagen almacenada en MySQL -->
+                                <div style="flex:1; min-width:250px;">
+
+                                    <p:graphicImage
+                                            value="#{AutoBeanUI.imagenAuto}"
+                                            cache="false"
+                                            rendered="#{AutoBeanUI.tieneImagen}"
+                                            style="width:100%; border-radius:8px;"/>
+
+                                    <h:outputText
+                                            value="Sin imagen"
+                                            rendered="#{not AutoBeanUI.tieneImagen}"/>
+
+                                </div>
+
+                            <div style="flex:1; min-width:250px;">
+                                <p:panelGrid columns="2" style="width:100%;">
+                                    <h:outputText value="ID:" style="font-weight:bold"/>
+                                    <h:outputText value="#{AutoBeanUI.autoSeleccionado.id.idAutoSistema}"/>
+
+                                    <h:outputText value="Marca:" style="font-weight:bold"/>
+                                    <h:outputText value="#{AutoBeanUI.autoSeleccionado.marca}"/>
+
+                                    <h:outputText value="Modelo:" style="font-weight:bold"/>
+                                    <h:outputText value="#{AutoBeanUI.autoSeleccionado.modelo}"/>
+
+                                    <h:outputText value="Versión:" style="font-weight:bold"/>
+                                    <h:outputText value="#{AutoBeanUI.autoSeleccionado.version}"/>
+
+                                    <h:outputText value="Año:" style="font-weight:bold"/>
+                                    <h:outputText value="#{AutoBeanUI.autoSeleccionado.anio}"/>
+
+                                    <h:outputText value="VIN:" style="font-weight:bold"/>
+                                    <h:outputText value="#{AutoBeanUI.autoSeleccionado.vin}"/>
+
+                                    <h:outputText value="Placa:" style="font-weight:bold"/>
+                                    <h:outputText value="#{AutoBeanUI.autoSeleccionado.placa}"/>
+
+                                    <h:outputText value="Precio de venta:" style="font-weight:bold"/>
+                                    <h:outputText value="#{AutoBeanUI.autoSeleccionado.precioVenta}">
+                                        <f:convertNumber type="currency" currencySymbol="$"/>
+                                    </h:outputText>
+                                </p:panelGrid>
+                            </div>
+
+                        </div>
+
+                    </p:outputPanel>
+                </p:outputPanel>
+            </p:dialog>
 
         </h:form>
 

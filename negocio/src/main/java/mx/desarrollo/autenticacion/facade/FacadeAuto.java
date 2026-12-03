@@ -2,6 +2,7 @@ package mx.desarrollo.autenticacion.facade;
 
 import mx.desarrollo.autenticacion.delegate.DelegateAuto;
 import mx.desarrollo.entity.Auto;
+import mx.desarrollo.entity.AutoImagen;
 import mx.desarrollo.entity.Gasto;
 
 import java.math.BigDecimal;
@@ -28,6 +29,10 @@ public class FacadeAuto {
 
     public List<Auto> obtenerTodos() {
         return delegateAuto.obtenerTodos();
+    }
+
+    public List<AutoImagen> obtenerImagenes(String VIN) {
+        return delegateAuto.obtenerImagenes(VIN);
     }
 
     public List<Auto> obtenerDisponibles(){ return delegateAuto.obtenerDisponibles();}
@@ -58,7 +63,5 @@ public class FacadeAuto {
         delegateAuto.guardarImagen(VIN, nombre, contenido);
     }
 
-    public List<String> obtenerImagenes(String VIN){
-        return delegateAuto.obtenerImagenes(VIN);
-    }
+
 }

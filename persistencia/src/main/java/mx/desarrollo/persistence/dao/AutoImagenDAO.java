@@ -27,7 +27,7 @@ public class AutoImagenDAO extends AbstractDAO<AutoImagen> {
                 .setParameter("idAuto", idAuto).getResultList();
     }
 
-    public void guardar(Integer idAuto, String archivo){
+    public void guardar(Integer idAuto, String archivo, byte[] contenido) {
         execute(em -> {
             AutoImagenId id = new AutoImagenId();
             id.setArchivo(archivo);
@@ -35,6 +35,8 @@ public class AutoImagenDAO extends AbstractDAO<AutoImagen> {
 
             AutoImagen nuevo = new AutoImagen();
             nuevo.setId(id);
+            nuevo.setContenido(contenido);
+
             em.persist(nuevo);
 
             return null;
